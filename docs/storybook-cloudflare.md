@@ -1,0 +1,21 @@
+# Move private Storybook hosting to Cloudflare
+
+[UICOMP-20](https://linear.app/nightlogue-llc/issue/UICOMP-20) migrates hosting only. Library publishing, product builds, browser/Storybook CI, branch protection, and consumer pins do not change. Keep the existing Vercel project and its authentication untouched until the replacement passes acceptance. This migration does not block [UICOMP-19](https://linear.app/nightlogue-llc/issue/UICOMP-19).
+
+## Prepared in Git
+
+- Worker: `nightlogue-ui-storybook`, dedicated to this library. Static Assets serves `storybook-static`, with no Worker code, backend, storage, or routing fallback. Both `workers.dev` and generated preview/version URLs are off in the checked-in configuration; no custom routes are present.
+- Build locally or in Workers Builds using Node 22 (at least 22.12) from the repository root. Install with the exact lockfile (`npm ci`; skip the platform's automatic install if that option is used explicitly), then run `npm run build-storybook && node scripts/prepare-storybook-cloudflare.mjs`. The latter checks the Storybook entry points and Workers Free static asset limits and adds the existing noindex intent to the generated output. Noindex is not access control.
+- Keep Preview builds off at account setup. The eventual owner-approved deploy command is `npx wrangler@<APPROVED_EXACT_VERSION> deploy`, using the account's approved Wrangler toolchain or an exact verified version in Workers Builds. No repository token, dev-account token, secret, new workflow or package dependency is required.
+
+## Founder: first protected deployment
+
+1. In your existing Cloudflare account, create the dedicated Worker with no Storybook content or routes. Select that Worker → **Access** → **Protect this Worker behind Access** → **All traffic**. Apply a policy allowing only the intended founder/reviewer identities. Do not change account-wide Access or other Workers.
+2. Connect the existing GitHub integration to **only** this private repository as needed. Use root `.`, branch `main`, Node 22, the build command above, and keep automatic previews off. Do not authorize an organization-wide repository grant. Merge the config before the first live Storybook deployment.
+3. For first remotely accessible release, enable one **protected** `workers.dev` endpoint or a custom hostname on an already-owned zone, not both. Coordinate the checked-in hostname toggle before enabling it so future deploys do not reset it. A protected `workers.dev` endpoint needs no DNS change. No endpoint is approved to carry the Storybook until Worker-wide Access is applied and verified. If preview deployments are later useful, choose Workers Builds previews for internal trusted branches only, explicitly enable a protected preview hostname, and recheck both alias and deployment-specific URLs before using them.
+4. From a signed-out browser, verify the manager, iframe, story index and a direct CSS/font asset are all denied or challenged (never served anonymously). As an allowed user, verify navigation, an existing deep link, JS/CSS/font loads, light/dark themes and a mobile interaction. Check a nonexistent asset returns 404. Save evidence and the URL in UICOMP-20. If any signed-out request exposes Storybook, disable the new hostname or previews immediately before diagnosing. Do not relax policy to make a preview work.
+5. Only after passing those checks, update Storybook's canonical URL and retire **only** this repository's Vercel Git integration/check if it is safe to do so. If a status check is required by protection, escalate rather than changing it on your own. Do not touch other projects, old records or existing SSO during the switch.
+
+**Rollback:** keep the old protected endpoint during acceptance. Disable the new Storybook hostname and Git build link if verification fails; the old configuration and GitHub CI remain. Do not use a public preview or upgrade Vercel as a fallback.
+
+Official references: [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), [Cloudflare Access for one Worker](https://developers.cloudflare.com/workers/configuration/cloudflare-access/), [Static Assets configuration](https://developers.cloudflare.com/workers/static-assets/configuration/), [Workers limits](https://developers.cloudflare.com/workers/platform/limits/).
