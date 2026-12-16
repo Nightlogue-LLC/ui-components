@@ -44,7 +44,13 @@ const preview: Preview = {
     controls: { matchers: {}, sort: 'requiredFirst' },
     options: {
       storySort: {
-        order: ['Introduction', 'Foundations', 'Components', 'Projects'],
+        order: [
+          'Introduction',
+          'Foundations',
+          'Components',
+          'Projects',
+          ['Grim & Glimmer', ['Showcase', 'V4', 'Feature Expansion', 'V3']],
+        ],
         method: 'alphabetical',
       },
     },

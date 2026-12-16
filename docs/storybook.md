@@ -27,16 +27,16 @@ If you only need phone-sized layout, the **Viewport** toolbar is safer: it resiz
 
 The sidebar comes from each story's `title`. New groups and projects need no change to shared code.
 
-| Sidebar                                                                    | Contents                                                                                                                               |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| **Introduction**                                                           | How to use the catalog                                                                                                                 |
-| **Foundations / Tokens & Typography**                                      | Theme contract colors, foundation tokens and typography roles, as the selected theme resolves them                                     |
-| **Components / Actions**                                                   | Button, IconButton                                                                                                                     |
-| **Components / Surfaces**                                                  | Card                                                                                                                                   |
-| **Components / Inputs**                                                    | SegmentedControl                                                                                                                       |
-| **Components / Overlays**                                                  | Dialog                                                                                                                                 |
-| **Components / Feedback**                                                  | Badge                                                                                                                                  |
-| **Projects / Grim & Glimmer / Foundations, Collection, Gameplay, Dialogs** | Palette, contrast, typefaces and hierarchy; home screen and cards; game screen and boards; tutorial, success, confirmation, modal flow |
+| Sidebar                                  | Contents                                                                                                                            |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **Introduction**                         | How to use the catalog                                                                                                              |
+| **Foundations / Tokens & Typography**    | Theme contract colors, foundation tokens and typography roles, as the selected theme resolves them                                  |
+| **Components / Actions**                 | Button, IconButton                                                                                                                  |
+| **Components / Surfaces**                | Card                                                                                                                                |
+| **Components / Inputs**                  | Select, SegmentedControl                                                                                                            |
+| **Components / Overlays**                | Bottom Sheet, Dialog                                                                                                                |
+| **Components / Feedback**                | Badge                                                                                                                               |
+| **Projects / Grim & Glimmer / Showcase** | Current V4 Home first, then linked V4 prototypes, Feature Expansion experiments, and historical V3 stories (original URLs retained) |
 
 Files live in `stories/<group>/<Name>.stories.ts`. Story-only helpers are in `stories/lib/` (theme parsing, contrast math, the mock board generator, the side-by-side comparison helper) and story-only CSS in `stories/story-styles.css`; none of it is part of the package.
 

@@ -22,6 +22,7 @@ const titles = new Set(entries.map((e) => e.title));
 // Keep this list in sync when stories are added; removing an entry needs a reason in review.
 const REQUIRED_TITLES = [
   'Introduction',
+  'Projects/Grim & Glimmer/Showcase',
   'Foundations/Tokens & Typography',
   'Components/Actions/Button',
   'Components/Actions/IconButton',
@@ -46,6 +47,7 @@ const REQUIRED_TITLES = [
 const obsolete = [...titles].filter(
   (title) =>
     title.startsWith('Projects/Grim & Glimmer') &&
+    title !== 'Projects/Grim & Glimmer/Showcase' &&
     !/^Projects\/Grim & Glimmer\/(V[34]|Feature Expansion)\//.test(title),
 );
 if (obsolete.length) fail(`obsolete project sections: ${obsolete.join(', ')}`);
