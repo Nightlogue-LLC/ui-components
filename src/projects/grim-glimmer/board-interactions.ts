@@ -1,4 +1,11 @@
-import { clampView, interpolate, pinchView, type Point, type View } from './board-view.js';
+import {
+  clampView,
+  interpolate,
+  pinchView,
+  revealCell,
+  type Point,
+  type View,
+} from './board-view.js';
 
 /** App-owned transactions. Begin/visit may preview; only commit may persist a stroke. */
 export interface BoardStrokeAdapter {
@@ -253,29 +260,7 @@ export function createBoardInteractions(options: BoardInteractionOptions) {
     rove(target);
     target.focus({ preventScroll: true });
     const rect = frame.getBoundingClientRect();
-    const unitX = (rect.width / size) * view.scale;
-    const unitY = (rect.height / size) * view.scale;
-    const left = (next % size) * unitX + view.x;
-    const top = Math.floor(next / size) * unitY + view.y;
-    view = clampView(
-      {
-        ...view,
-        x:
-          left < 0
-            ? view.x - left
-            : left + unitX > rect.width
-              ? view.x - (left + unitX - rect.width)
-              : view.x,
-        y:
-          top < 0
-            ? view.y - top
-            : top + unitY > rect.height
-              ? view.y - (top + unitY - rect.height)
-              : view.y,
-      },
-      rect.width,
-      rect.height,
-    );
+    view = revealCell(view, rect.width, rect.height, size, next);
     render();
   }
   function resetView() {

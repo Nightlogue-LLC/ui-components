@@ -1,0 +1,29 @@
+{
+  "build": "static Storybook build of the validated tree, Chromium (Playwright) with touch emulation",
+  "storyRun": {
+    "stories": 64,
+    "failing": 0,
+    "note": "every new story rendered and its play function finished with no console or page errors"
+  },
+  "viewports": ["360x1300", "390x1300"],
+  "horizontalOverflowPx": 0,
+  "axe": {
+    "rules": "wcag2a, wcag2aa, wcag21a, wcag21aa, best-practice",
+    "storiesScanned": 11,
+    "modes": ["light", "dark"],
+    "findings": [
+      {
+        "rule": "landmark-unique",
+        "impact": "moderate"
+      },
+      {
+        "rule": "region",
+        "impact": "moderate"
+      }
+    ],
+    "notes": {
+      "region": "story page has no main landmark (fixture trait, not a component defect)",
+      "landmark-unique": "Game Settings AllStates gallery shows several identical Game Settings panels side by side"
+    }
+  }
+}

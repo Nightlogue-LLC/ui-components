@@ -43,6 +43,12 @@ const REQUIRED_TITLES = [
   'Projects/Grim & Glimmer/V4/Sheets/Difficulty',
   'Projects/Grim & Glimmer/V4/Settings/Settings',
   'Projects/Grim & Glimmer/V4/HowToPlay/Modal',
+  // Gameplay & Controls acceptance package (UICOMP-8).
+  'Projects/Grim & Glimmer/Feature Expansion/Game Settings',
+  'Projects/Grim & Glimmer/Feature Expansion/Directional Controls',
+  'Projects/Grim & Glimmer/Feature Expansion/Gesture Demonstration',
+  'Projects/Grim & Glimmer/Feature Expansion/Auto-marking',
+  'Projects/Grim & Glimmer/Feature Expansion/Gameplay & Controls',
 ];
 const obsolete = [...titles].filter(
   (title) =>
@@ -79,6 +85,15 @@ const REQUIRED_STORIES = [
   'projects-grim-glimmer-v3-tutorial--guided-tutorial',
   'projects-grim-glimmer-v3-tutorial--new-game-confirmation',
   'projects-grim-glimmer-v3-completion--playground',
+  'projects-grim-glimmer-feature-expansion-game-settings--playground',
+  'projects-grim-glimmer-feature-expansion-game-settings--all-states',
+  'projects-grim-glimmer-feature-expansion-directional-controls--playground',
+  'projects-grim-glimmer-feature-expansion-directional-controls--dense-15-zoomed',
+  'projects-grim-glimmer-feature-expansion-gesture-demonstration--playground',
+  'projects-grim-glimmer-feature-expansion-gesture-demonstration--static',
+  'projects-grim-glimmer-feature-expansion-auto-marking--auto-mark-on',
+  'projects-grim-glimmer-feature-expansion-gameplay-controls--playground',
+  'projects-grim-glimmer-feature-expansion-gameplay-controls--dense-15-zoomed',
 ];
 const missing = REQUIRED_STORIES.filter((id) => !ids.has(id));
 if (missing.length > 0) fail(`missing stories: ${missing.join(', ')}`);
