@@ -1,3 +1,13 @@
+## Current operating standard · December 15, 2026
+
+Follow the [founder-approved Nightlogue CTO standard](https://linear.app/nightlogue-llc/document/portfolio-initialization-and-windows-readiness-004d-closeout-b0d24c03d02f). Approved active roadmap scope authorizes routine implementation, dependency preparation, retries, independent review and branch/PR publication. Claim the Linear issue, verify dependencies and no duplicate work, use a qualified non-admin route, and deliver a small PR with exact-head evidence, passing required checks and independent review. Publish only through an authorized route outside the credential-isolated development account, using a scoped branch that does not trigger legacy automation.
+
+Founder retains final merge, production release/deployment, spending, security changes, private signing credentials and material product decisions. No direct main pushes, protection bypass, Relay/Conductor, mandatory MXC, global permission changes or secret exposure. Preserve repo-specific acceptance, scope, review, CI budgets and security holds.
+
+**Historical automation instructions below are retained for traceability.** Do not use the historical Conductor branch prefixes, bot-authored PR requirement, metadata file or lifecycle sync as a prerequisite. Keep current component, Storybook, private preview and consumer compatibility rules. Review receipts may be recorded manually on the exact PR head without enabling automated review.
+
+---
+
 # Nightlogue UI Components — agent instructions
 
 This repository contains framework-independent TypeScript/CSS shared UI,
