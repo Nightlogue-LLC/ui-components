@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   createGestureDemonstration,
@@ -150,5 +152,20 @@ describe('animated and static presentations', () => {
       expect(item.querySelectorAll('.nl-grim-glimmer-gesture__ghost')).toHaveLength(fingers);
       expect(item.querySelectorAll('.nl-grim-glimmer-gesture__arrows line')).toHaveLength(fingers);
     }
+  });
+});
+
+describe('pause rule', () => {
+  // jsdom does not run CSS animations, so check the rule itself: the animated X marks are on
+  // ::before and ::after, which `*` does not match.
+  it('pauses pseudo-element animations as well as elements', () => {
+    const css = readFileSync(
+      resolve(process.cwd(), 'src/projects/grim-glimmer/gesture-demonstration.css'),
+      'utf8',
+    );
+    const rule = /([^{}]*data-playing='false'[^{}]*)\{[^}]*animation-play-state: paused/.exec(css);
+    expect(rule).not.toBeNull();
+    expect(rule![1]).toContain('*::before');
+    expect(rule![1]).toContain('*::after');
   });
 });

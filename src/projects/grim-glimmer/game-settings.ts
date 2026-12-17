@@ -219,10 +219,16 @@ export function createGameSettings(options: GameSettingsOptions): GameSettings {
         row.item.remove();
         rows.delete(id);
       }
-    // Reorder only when needed: moving a focused node would drop keyboard focus.
-    const current = [...list.children];
-    if (current.length !== ordered.length || current.some((node, i) => node !== ordered[i]))
-      list.append(...ordered);
+    // Reconcile in place: move only rows that are out of position, so adding an item after (or
+    // before) the focused row never moves it. If a reorder must move the focused row, put focus
+    // back on its switch afterwards.
+    const active = document.activeElement;
+    ordered.forEach((node, i) => {
+      const at = list.children[i] ?? null;
+      if (at !== node) list.insertBefore(node, at);
+    });
+    if (active instanceof HTMLElement && list.contains(active) && document.activeElement !== active)
+      active.focus({ preventScroll: true });
     list.hidden = ordered.length === 0;
 
     const message =

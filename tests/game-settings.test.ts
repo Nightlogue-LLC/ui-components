@@ -138,6 +138,30 @@ describe('controlled behavior', () => {
     expect(input('directional')).toBe(other);
     expect(settings.element.querySelector('li')!.dataset.settingId).toBe('directional');
   });
+
+  it('keeps focus on a switch when an item is added before or after it', () => {
+    const extra: GameSettingItem = { id: 'extra', label: 'Extra option', description: 'More.' };
+    const { settings, input } = setup({ items: [AUTO], values: {} });
+    const control = input('autoMark');
+    control.focus();
+    settings.update({ items: [AUTO, DIRECTIONAL], values: {} });
+    expect(document.activeElement).toBe(control);
+    settings.update({ items: [extra, AUTO, DIRECTIONAL], values: {} });
+    expect(input('autoMark')).toBe(control);
+    expect(document.activeElement).toBe(control);
+  });
+
+  it('keeps focus on a switch whose row has to move when the list is reordered', () => {
+    const { settings, input } = setup();
+    const control = input('autoMark');
+    control.focus();
+    settings.update({ items: [DIRECTIONAL, AUTO], values: {} });
+    expect([...settings.element.querySelectorAll('li')].map((li) => li.dataset.settingId)).toEqual([
+      'directional',
+      'autoMark',
+    ]);
+    expect(document.activeElement).toBe(control);
+  });
 });
 
 describe('capability-driven states', () => {

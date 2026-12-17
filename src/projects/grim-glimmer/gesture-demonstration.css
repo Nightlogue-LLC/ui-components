@@ -114,7 +114,10 @@
 .nl-grim-glimmer-gestures[data-static='false'] .nl-grim-glimmer-gesture__finger {
   animation: nl-grim-glimmer-gesture-finger 3.6s ease-in-out infinite;
 }
-.nl-grim-glimmer-gestures[data-static='false'][data-playing='false'] * {
+/* `*` does not match pseudo-elements, and the animated X marks live on ::before and ::after. */
+.nl-grim-glimmer-gestures[data-static='false'][data-playing='false'] *,
+.nl-grim-glimmer-gestures[data-static='false'][data-playing='false'] *::before,
+.nl-grim-glimmer-gestures[data-static='false'][data-playing='false'] *::after {
   animation-play-state: paused !important;
 }
 .nl-grim-glimmer-gestures[data-static='false']
