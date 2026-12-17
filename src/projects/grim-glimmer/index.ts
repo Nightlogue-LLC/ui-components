@@ -143,3 +143,48 @@ export type {
   AssistanceCue,
   AssistanceAnnouncer,
 } from './assistance-panel.js';
+
+export {
+  BOARD_DIRECTIONS,
+  boardPosition,
+  moveBoardSelection,
+  isBoardEdge,
+  markBoardSelection,
+  setBoardGeneratedMarks,
+} from './board-annotations.js';
+export type {
+  BoardDirection,
+  BoardPosition,
+  BoardMove,
+  GeneratedMarkOptions,
+} from './board-annotations.js';
+export { revealCell as revealBoardCell } from './board-view.js';
+
+export { createGameSettings, GAME_SETTINGS_MESSAGES } from './game-settings.js';
+export type {
+  GameSettingItem,
+  GameSettingsState,
+  GameSettingsOptions,
+  GameSettings,
+} from './game-settings.js';
+
+export { createDirectionalControls, DIRECTIONAL_CONTROLS_LABELS } from './directional-controls.js';
+export type {
+  DirectionalControlsLabels,
+  DirectionalControlsTool,
+  DirectionalControlsState,
+  DirectionalControlsOptions,
+  DirectionalControls,
+} from './directional-controls.js';
+
+export {
+  createGestureDemonstration,
+  GESTURE_IDS,
+  GESTURE_DEFAULT_COPY,
+} from './gesture-demonstration.js';
+export type {
+  GestureId,
+  GestureCopy,
+  GestureDemonstrationOptions,
+  GestureDemonstration,
+} from './gesture-demonstration.js';

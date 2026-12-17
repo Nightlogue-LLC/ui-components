@@ -55,3 +55,29 @@ export function interpolate(from: Point, to: Point, step: number): Point[] {
     y: from.y + ((to.y - from.y) * (index + 1)) / count,
   }));
 }
+/**
+ * The smallest pan that brings one cell fully into the viewport at the current scale. The scale
+ * never changes, and the result is clamped like every other view. Used by keyboard focus and by
+ * directional selection so a zoomed board follows the selected cell.
+ */
+export function revealCell(
+  view: View,
+  width: number,
+  height: number,
+  size: number,
+  index: number,
+): View {
+  const unitX = (width / size) * view.scale;
+  const unitY = (height / size) * view.scale;
+  const left = (index % size) * unitX + view.x;
+  const top = Math.floor(index / size) * unitY + view.y;
+  return clampView(
+    {
+      ...view,
+      x: left < 0 ? view.x - left : left + unitX > width ? view.x - (left + unitX - width) : view.x,
+      y: top < 0 ? view.y - top : top + unitY > height ? view.y - (top + unitY - height) : view.y,
+    },
+    width,
+    height,
+  );
+}

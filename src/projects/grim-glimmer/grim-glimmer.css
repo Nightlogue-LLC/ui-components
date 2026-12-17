@@ -1,5 +1,9 @@
 @import './game-menu-content.css';
 @import './assistance-panel.css';
+@import './game-settings.css';
+@import './directional-controls.css';
+@import './board-annotations.css';
+@import './gesture-demonstration.css';
 @import './month-card.css';
 @import './month-art.css';
 @import './completion.css';

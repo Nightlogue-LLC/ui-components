@@ -1,0 +1,37 @@
+/* Board annotations: directional selection ring and generated-mark presentation. */
+
+/* Selected cell: a thick ring in the accent color plus an inner halo in the page color, so it
+ * reads on every cell state and in both modes, and by shape (not only color). The ring is drawn
+ * inside the cell because the board viewport clips anything outside its edge (first row/column,
+ * zoomed boards). */
+.nl-grim-glimmer-board__cell[data-directional-selection='true'] {
+  z-index: 2;
+  outline: 3px solid var(--nl-color-accent);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px var(--nl-color-bg);
+}
+.nl-grim-glimmer-board__cell[data-directional-selection='true']:focus-visible {
+  outline-color: var(--nl-color-focus-ring);
+}
+
+/* Generated marks: a thinner neutral X and a small diamond badge. The badge and the
+ * aria-describedby text carry the meaning, so the difference never relies on color alone. */
+.nl-grim-glimmer-board__cell--excluded[data-generated-mark='true']::before,
+.nl-grim-glimmer-board__cell--excluded[data-generated-mark='true']::after {
+  height: 1.5px;
+  background: var(--nl-color-text);
+  opacity: 0.55;
+}
+.nl-grim-glimmer-board__generated-badge {
+  position: absolute;
+  right: 14%;
+  bottom: 14%;
+  width: 22%;
+  min-width: 4px;
+  max-width: 8px;
+  aspect-ratio: 1;
+  background: var(--nl-color-text);
+  opacity: 0.7;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
