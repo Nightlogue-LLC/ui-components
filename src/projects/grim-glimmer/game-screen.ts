@@ -53,7 +53,7 @@ export interface AppFrameHeaderOptions {
 export function createAppFrameHeader(options: AppFrameHeaderOptions): HTMLElement {
   const header = document.createElement('nav');
   header.className = 'nl-grim-glimmer-app-header';
-  header.setAttribute('aria-label', 'Grim and Glimmer navigation');
+  header.setAttribute('aria-label', 'Arcanthology navigation');
   if (!options.hideBack) {
     header.append(
       createIconButton({

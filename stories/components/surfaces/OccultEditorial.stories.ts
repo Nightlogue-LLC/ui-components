@@ -107,7 +107,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Framework-independent RecessedSlot, TactileTile, EditorialCallout, and GrainSurface in a responsive 3x3 study. Each component works outside Grim & Glimmer; the active theme supplies its colors and textures. The existing Button provides the bottom action. Glyphs and sample text are story fixtures, not shared component assets.',
+          'Framework-independent RecessedSlot, TactileTile, EditorialCallout, and GrainSurface in a responsive 3x3 study. Each component works outside Arcanthology; the active theme supplies its colors and textures. The existing Button provides the bottom action. Glyphs and sample text are story fixtures, not shared component assets.',
       },
     },
   },

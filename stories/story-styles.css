@@ -26,7 +26,7 @@
 }
 
 /*
- * Grim & Glimmer foundations story. Panels carry their own [data-nl-theme], so every color here
+ * Arcanthology (formerly Grim & Glimmer) foundations story. Panels carry their own [data-nl-theme], so every color here
  * comes from the theme under review; only layout lives in this file.
  */
 .sb-gg-panels {
@@ -203,7 +203,7 @@
   opacity: 0.85;
 }
 
-/* --- Grim & Glimmer overview / flow stories -------------------------------------------------- */
+/* --- Arcanthology overview / flow stories -------------------------------------------------- */
 .sb-gg-frame {
   margin-top: 1.25rem;
 }
@@ -224,15 +224,6 @@
   display: block;
   width: 100%;
   height: auto;
-}
-.sb-gg-wordmark .sb-gg-wordmark__dark {
-  display: none;
-}
-[data-nl-mode='dark'] .sb-gg-wordmark .sb-gg-wordmark__light {
-  display: none;
-}
-[data-nl-mode='dark'] .sb-gg-wordmark .sb-gg-wordmark__dark {
-  display: block;
 }
 
 .sb-gg-heading-group {
@@ -309,7 +300,7 @@
   padding-bottom: 1rem;
 }
 
-/* --- Grim & Glimmer typography story ---------------------------------------------------------- */
+/* --- Arcanthology typography story ---------------------------------------------------------- */
 /* Role classes consume the SEMANTIC tokens only, exactly as app code is expected to. */
 .sb-ty-face,
 .sb-ty-row {

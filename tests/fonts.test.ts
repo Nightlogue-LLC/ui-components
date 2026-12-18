@@ -118,52 +118,102 @@ describe('theme font assets', () => {
   });
 });
 
-describe('grim-glimmer typography roles', () => {
+describe('Arcanthology typography roles (moonlit-oxblood theme)', () => {
   const css = read('themes/moonlit-oxblood/moonlit-oxblood.css');
   const { light, dark } = parseThemeModes(css);
   const declared = faces(css);
   const foundation = read('tokens/tokens.css');
 
-  // role -> the family token it maps to and the weight tokens that role uses
+  // Approved 2026-12-17: Boska 500 for wordmark and headings, Red Hat Display 400 for body.
+  // Red Hat Display 600 carries the existing UI emphasis and label role.
   const roles = {
-    'GG Inter': { family: '--nl-font-family', weights: ['--nl-font-weight-medium'] },
-    'GG Cormorant Upright': {
-      family: '--nl-font-family-display',
-      weights: ['--nl-font-weight-display'],
+    'GG Red Hat Display': {
+      family: ['--nl-font-family', '--nl-font-family-label'],
+      weights: ['--nl-font-weight-medium', '--nl-font-weight-label'],
     },
-    'GG Cormorant Infant': {
-      family: '--nl-font-family-heading',
-      weights: ['--nl-font-weight-heading', '--nl-font-weight-heading-soft'],
+    'GG Boska': {
+      family: ['--nl-font-family-display', '--nl-font-family-heading'],
+      weights: [
+        '--nl-font-weight-display',
+        '--nl-font-weight-heading',
+        '--nl-font-weight-heading-soft',
+      ],
     },
-    'GG Cormorant SC': { family: '--nl-font-family-label', weights: ['--nl-font-weight-label'] },
   } as const;
 
   const weightOf = (token: string) =>
     light[token] ?? new RegExp(`${token}:\\s*(\\d+)`).exec(foundation)?.[1];
 
   it.each(Object.entries(roles))(
-    '%s: mapped to its semantic role with a generic fallback',
+    '%s: mapped to its semantic roles with a generic fallback',
     (family, role) => {
-      const stack = light[role.family];
-      expect(stack, role.family).toBeDefined();
-      expect(stack!.replace(/['"]/g, '')).toMatch(new RegExp(`^${family},`));
-      expect(stack).toMatch(/(sans-serif|serif)$/);
+      for (const token of role.family) {
+        for (const mode of [light, dark]) {
+          const stack = mode[token];
+          expect(stack, token).toBeDefined();
+          expect(stack!.replace(/['"]/g, '')).toMatch(new RegExp(`^${family},`));
+          expect(stack).toMatch(/(sans-serif|serif)$/);
+        }
+      }
     },
   );
 
-  it('loads exactly the weights the role tokens use (Inter body 400 plus its emphasis weight)', () => {
-    const expected = new Set<string>();
-    for (const [family, role] of Object.entries(roles)) {
-      for (const token of role.weights) expected.add(`${family}@${weightOf(token)}`);
-    }
-    expected.add('GG Inter@400'); // regular body text
-    expect(new Set(declared.map((f) => `${f.family}@${f.weight}`))).toEqual(expected);
+  it('uses Boska only at 500 and Red Hat Display only at 400 and 600', () => {
+    for (const token of roles['GG Boska'].weights) expect(weightOf(token), token).toBe('500');
+    for (const token of roles['GG Red Hat Display'].weights)
+      expect(weightOf(token), token).toBe('600');
+  });
+
+  it('bundles exactly Red Hat Display 400 and 600 (Boska is supplied by the private layer)', () => {
+    expect(new Set(declared.map((f) => `${f.family}@${f.weight}`))).toEqual(
+      new Set(['GG Red Hat Display@400', 'GG Red Hat Display@600']),
+    );
   });
 
   it('defines the whole semantic scale in both modes (dark inherits the base)', () => {
     const scale = optionalThemeTokens.filter((t) => /font|line-height|letter-spacing/.test(t));
     expect(scale.filter((t) => !(t in light))).toEqual([]);
     expect(scale.filter((t) => !(t in dark))).toEqual([]);
+  });
+});
+
+describe('Boska is a Storybook-only asset, never packaged (ITF FFL 2.0)', () => {
+  const repo = fileURLToPath(new URL('../', import.meta.url));
+  const storybookFonts = join(repo, '.storybook', 'static', 'fonts');
+  const skip = new Set(['node_modules', '.git', 'dist', 'storybook-static']);
+  const walk = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+      skip.has(e.name) ? [] : e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)],
+    );
+  const all = walk(repo);
+
+  it('has no Boska font file anywhere but .storybook/static/fonts/', () => {
+    const fontFiles = all.filter((f) => /\.(woff2?|ttf|otf|eot)$/i.test(f));
+    expect(
+      fontFiles.filter((f) => /boska/i.test(f) && f !== join(storybookFonts, 'Boska-Medium.woff2')),
+    ).toEqual([]);
+  });
+
+  it('declares no @font-face for GG Boska in library CSS', () => {
+    const css = all.filter((f) => f.startsWith(src) && f.endsWith('.css'));
+    for (const f of css)
+      expect(
+        faces(readFileSync(f, 'utf8')).map((x) => x.family),
+        f,
+      ).not.toContain('GG Boska');
+  });
+
+  it('declares the face only in the Storybook config, from a root-relative /fonts/ URL', () => {
+    const main = readFileSync(join(repo, '.storybook', 'main.ts'), 'utf8');
+    expect(main).toContain("staticDirs: ['./static']");
+    expect(main).toContain("url('/fonts/Boska-Medium.woff2')");
+    expect(main).not.toMatch(/https?:\/\/[^'"`\s]*boska/i);
+  });
+
+  it('keeps the Storybook fonts folder out of the published package', () => {
+    const pkg = JSON.parse(readFileSync(join(repo, 'package.json'), 'utf8')) as { files: string[] };
+    expect(pkg.files).toEqual(['dist']);
+    expect(storybookFonts.startsWith(src)).toBe(false);
   });
 });
 

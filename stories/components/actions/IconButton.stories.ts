@@ -64,7 +64,7 @@ import { createIconButton } from '@nightlogue-llc/ui-components';
 const back = createIconButton({ label: 'Back', icon: backSvgElement, onClick: goBack });
 \`\`\`
 
-Raise the size with the \`--nl-icon-button-size\` hook (the Grim & Glimmer header uses 48px).
+Raise the size with the \`--nl-icon-button-size\` hook (the Arcanthology header uses 48px).
 `,
       },
     },

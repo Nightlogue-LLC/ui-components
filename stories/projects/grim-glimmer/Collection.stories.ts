@@ -13,7 +13,9 @@ function cardStates(): HTMLElement {
 }
 
 const meta = {
-  title: 'Projects/Grim & Glimmer/V3/Collection',
+  title: 'Projects/Arcanthology/V3/Collection',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v3-collection',
   tags: ['autodocs'],
   parameters: {
     nlTheme: THEME,
@@ -25,7 +27,7 @@ The home collection: one column of compact landscape cards (120px tall), static 
 (~35%), smaller puzzle title and restrained status on the right. The home heading and eyebrow
 use a reduced mobile-first type scale independent of other screens. **Play** and **Continue** are native buttons;
 **Coming Soon** is a static, visibly unavailable card that is not actionable (no tab stop). The three-item bottom navigation switches between Collection, Achievements and Settings.
-There is no Journal destination or game-details route. Gameplay retains its separate header. The collection uses the supplied, approved horizontal wordmarks in matching light and dark variants.
+There is no Journal destination or game-details route. Gameplay retains its separate header. The collection uses the Arcanthology lockup (\`createWordmark({ subline: true })\`), vector outlines that follow light and dark.
 The navigation is compact and icon-only, with accessible destination names.
 
 \`\`\`ts

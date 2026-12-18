@@ -3,7 +3,9 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 import { createControlsDemo, type DemoOptions } from './controls.js';
 import { compareModes } from '../../lib/stage.js';
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/Controls/ControlRow',
+  title: 'Projects/Arcanthology/V4/Controls/ControlRow',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-controls-controlrow',
   parameters: { nlTheme: 'moonlit-oxblood', nlStage: 'bleed' },
   args: {
     tool: 'star',

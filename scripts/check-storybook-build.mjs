@@ -22,7 +22,8 @@ const titles = new Set(entries.map((e) => e.title));
 // Keep this list in sync when stories are added; removing an entry needs a reason in review.
 const REQUIRED_TITLES = [
   'Introduction',
-  'Projects/Grim & Glimmer/Showcase',
+  'Projects/Arcanthology/Showcase',
+  'Projects/Arcanthology/Brand Identity',
   'Foundations/Tokens & Typography',
   'Components/Actions/Button',
   'Components/Actions/IconButton',
@@ -31,30 +32,31 @@ const REQUIRED_TITLES = [
   'Components/Navigation/BottomNav',
   'Components/Overlays/Dialog',
   'Components/Feedback/Badge',
-  'Projects/Grim & Glimmer/V3/Foundations',
-  'Projects/Grim & Glimmer/V3/Collection',
-  'Projects/Grim & Glimmer/V3/Gameplay',
-  'Projects/Grim & Glimmer/V3/Tutorial',
-  'Projects/Grim & Glimmer/V3/Completion',
-  'Projects/Grim & Glimmer/V4/Board/Cell',
-  'Projects/Grim & Glimmer/V4/Board/Grid',
-  'Projects/Grim & Glimmer/V4/Board/Clues',
-  'Projects/Grim & Glimmer/V4/Sheets/GameMenu',
-  'Projects/Grim & Glimmer/V4/Sheets/Difficulty',
-  'Projects/Grim & Glimmer/V4/Settings/Settings',
-  'Projects/Grim & Glimmer/V4/HowToPlay/Modal',
+  'Projects/Arcanthology/V3/Foundations',
+  'Projects/Arcanthology/V3/Collection',
+  'Projects/Arcanthology/V3/Gameplay',
+  'Projects/Arcanthology/V3/Tutorial',
+  'Projects/Arcanthology/V3/Completion',
+  'Projects/Arcanthology/V4/Board/Cell',
+  'Projects/Arcanthology/V4/Board/Grid',
+  'Projects/Arcanthology/V4/Board/Clues',
+  'Projects/Arcanthology/V4/Sheets/GameMenu',
+  'Projects/Arcanthology/V4/Sheets/Difficulty',
+  'Projects/Arcanthology/V4/Settings/Settings',
+  'Projects/Arcanthology/V4/HowToPlay/Modal',
   // Gameplay & Controls acceptance package (UICOMP-8).
-  'Projects/Grim & Glimmer/Feature Expansion/Game Settings',
-  'Projects/Grim & Glimmer/Feature Expansion/Directional Controls',
-  'Projects/Grim & Glimmer/Feature Expansion/Gesture Demonstration',
-  'Projects/Grim & Glimmer/Feature Expansion/Auto-marking',
-  'Projects/Grim & Glimmer/Feature Expansion/Gameplay & Controls',
+  'Projects/Arcanthology/Feature Expansion/Game Settings',
+  'Projects/Arcanthology/Feature Expansion/Directional Controls',
+  'Projects/Arcanthology/Feature Expansion/Gesture Demonstration',
+  'Projects/Arcanthology/Feature Expansion/Auto-marking',
+  'Projects/Arcanthology/Feature Expansion/Gameplay & Controls',
 ];
 const obsolete = [...titles].filter(
   (title) =>
-    title.startsWith('Projects/Grim & Glimmer') &&
-    title !== 'Projects/Grim & Glimmer/Showcase' &&
-    !/^Projects\/Grim & Glimmer\/(V[34]|Feature Expansion)\//.test(title),
+    title.startsWith('Projects/Arcanthology') &&
+    title !== 'Projects/Arcanthology/Showcase' &&
+    title !== 'Projects/Arcanthology/Brand Identity' &&
+    !/^Projects\/Arcanthology\/(V[34]|Feature Expansion)\//.test(title),
 );
 if (obsolete.length) fail(`obsolete project sections: ${obsolete.join(', ')}`);
 const missingTitles = REQUIRED_TITLES.filter((t) => !titles.has(t));
@@ -134,29 +136,47 @@ const missingThemes = themes.filter((t) => !bundled.includes(`[data-nl-theme=${t
 if (missingThemes.length > 0) fail(`no CSS bundled for theme(s): ${missingThemes.join(', ')}`);
 
 const fonts = files.filter((f) => f.endsWith('.woff2'));
-// The Grim & Glimmer theme's six faces must be in the build as local files (Vite hashes the names).
-const REQUIRED_FONTS = [
-  'cormorant-upright-latin-500-normal',
-  'cormorant-infant-latin-400-normal',
-  'cormorant-infant-latin-600-normal',
-  'cormorant-sc-latin-600-normal',
-  'inter-latin-400-normal',
-  'inter-latin-600-normal',
-];
+// The Arcanthology theme's bundled faces must be in the build as local files (Vite hashes the names).
+const REQUIRED_FONTS = ['RedHatDisplay-Regular', 'RedHatDisplay-SemiBold'];
+// Boska (ITF FFL 2.0) is a Storybook-only static asset: committed at .storybook/static/fonts/ and
+// served as /fonts/Boska-Medium.woff2. Anywhere else (e.g. Vite-hashed under assets/) means it was
+// pulled in through library CSS, which would also put it in the npm package.
+const boskaStatic = join(out, 'fonts', 'Boska-Medium.woff2');
+const strayBoska = files.filter((f) => /boska/i.test(f) && f !== boskaStatic);
+if (strayBoska.length > 0)
+  fail(`Boska outside the Storybook-only fonts/ path: ${strayBoska.join(', ')}`);
+if (existsSync(join(root, '.storybook', 'static', 'fonts', 'Boska-Medium.woff2'))) {
+  if (!existsSync(boskaStatic)) fail('Boska is committed but missing from the build output');
+  if (
+    !/url\(\/fonts\/Boska-Medium\.woff2\)/.test(
+      readFileSync(join(out, 'iframe.html'), 'utf8').replaceAll(/["']/g, ''),
+    )
+  )
+    fail('Boska is committed but the preview head does not declare it');
+}
+// Renamed project sections keep their former story IDs so earlier review links still work.
+for (const id of [
+  'projects-grim-glimmer-v4-home-homescreen--playground',
+  'projects-grim-glimmer-v4-board-grid--interaction-demo',
+  'projects-grim-glimmer-v3-moonlit-oxblood--home',
+  'projects-grim-glimmer-showcase--docs',
+]) {
+  if (!ids.has(id)) fail(`missing legacy story ID: ${id}`);
+}
 for (const title of ['ControlRow', 'ToolToggle']) {
-  if (!entries.some((entry) => entry.title === `Projects/Grim & Glimmer/V4/Controls/${title}`))
+  if (!entries.some((entry) => entry.title === `Projects/Arcanthology/V4/Controls/${title}`))
     fail(`missing V4 controls section: ${title}`);
 }
 for (const title of ['DragPaint', 'History', 'ZoomPan']) {
-  if (!entries.some((entry) => entry.title === `Projects/Grim & Glimmer/V4/Interaction/${title}`))
+  if (!entries.some((entry) => entry.title === `Projects/Arcanthology/V4/Interaction/${title}`))
     fail(`missing V4 interaction section: ${title}`);
 }
 for (const title of ['MarkPlacement', 'HintRing', 'Transitions']) {
-  if (!entries.some((entry) => entry.title === `Projects/Grim & Glimmer/V4/Motion/${title}`))
+  if (!entries.some((entry) => entry.title === `Projects/Arcanthology/V4/Motion/${title}`))
     fail(`missing V4 motion section: ${title}`);
 }
 for (const title of ['Sheet', 'SolvedBoard', 'Sequence']) {
-  if (!entries.some((entry) => entry.title === `Projects/Grim & Glimmer/V4/Victory/${title}`))
+  if (!entries.some((entry) => entry.title === `Projects/Arcanthology/V4/Victory/${title}`))
     fail(`missing V4 victory section: ${title}`);
 }
 // Phase 7 review sections remain separate from the authoritative V3 product.
@@ -175,7 +195,7 @@ for (const section of [
   'States/Loading',
   'States/Empty',
 ]) {
-  if (!titles.has(`Projects/Grim & Glimmer/V4/${section}`))
+  if (!titles.has(`Projects/Arcanthology/V4/${section}`))
     fail(`missing V4 Home review section: ${section}`);
 }
 const missingFonts = REQUIRED_FONTS.filter((stem) => !fonts.some((f) => f.includes(stem)));

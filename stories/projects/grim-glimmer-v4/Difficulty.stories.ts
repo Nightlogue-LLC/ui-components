@@ -3,7 +3,9 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { createOverlayPreview, type FlowOptions } from './overlay-fixtures.js';
 import { compareModes } from '../../lib/stage.js';
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/Sheets/Difficulty',
+  title: 'Projects/Arcanthology/V4/Sheets/Difficulty',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-sheets-difficulty',
   parameters: { nlTheme: 'moonlit-oxblood', nlStage: 'bleed' },
   args: {
     reducedMotion: false,

@@ -1,0 +1,2 @@
+private {"h1":"\"GG Boska\", serif 500","body":"\"GG Red Hat Display\", sans-serif 400","label":"\"GG Red Hat Display\", sans-serif 600","boska-check":[true,["loaded"]]}
+ci {"h1":"\"GG Boska\", serif 500","body":"\"GG Red Hat Display\", sans-serif 400","label":"\"GG Red Hat Display\", sans-serif 600","boska-check":[true,[]]}

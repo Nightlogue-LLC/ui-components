@@ -1,10 +1,12 @@
-# Grim & Glimmer theme
+# Arcanthology theme (`moonlit-oxblood`)
 
-> **Approved direction:** **deep plum in dark mode, warm cream in light mode**, with antique-gold accents and the established Cormorant/Inter typography roles. The decision applies to the live `grim-glimmer` theme, not only the Storybook concept gallery.
+> **Renamed:** the product formerly named Grim & Glimmer is **Arcanthology** (approved 2026-12-17). Theme ID, import paths, CSS classes and story IDs keep their original names for compatibility. The palette history below is retained as recorded.
+
+> **Approved direction:** **deep plum in dark mode, warm cream in light mode**, with antique-gold accents and the typography roles described under [Typography](#typography). The decision applies to the live `grim-glimmer` theme, not only the Storybook concept gallery.
 
 ## Viewing it
 
-Run `npm run storybook` and open **Projects / Grim & Glimmer / Foundations** to inspect real themed components side by side. **Projects / Grim & Glimmer / Reference Gallery** retains the earlier mock comparison sheet and bottom navigation as a separate composition study.
+Run `npm run storybook` and open **Projects / Arcanthology / V3 / Foundations** (and **Projects / Arcanthology / Brand Identity** for the wordmark and type) to inspect real themed components side by side. **Projects / Grim & Glimmer / Reference Gallery** retains the earlier mock comparison sheet and bottom navigation as a separate composition study.
 
 ## Using it
 
@@ -41,53 +43,46 @@ The reference gallery's four-item bottom navigation is an earlier visual study. 
 
 ## Typography
 
-Approved system: four typefaces, each with one role. They are **theme assets**: the font files, their licenses and the `@font-face` rules live with this theme (`src/themes/grim-glimmer/fonts/`), the shared library neutral defaults are untouched, and shared components never import or name a font. They read **semantic role tokens**, and this theme maps the roles to the fonts.
+**Current (Arcanthology, approved 2026-12-17, UICOMP-22): wordmark and headings in Boska 500, body and functional text in Red Hat Display 400.** The previous Cormorant/Inter system is retired; it remains in Git history and in historical review docs.
 
-| Role    | Typeface          | Weight(s) loaded                    | Used for                                                                                        |
-| ------- | ----------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------- |
-| display | Cormorant Upright | 500                                 | Puzzle titles: collection cards, individual puzzle names                                        |
-| heading | Cormorant Infant  | 600 (major), 400 (softer editorial) | Screen headings, section titles, modal headings, success messages                               |
-| label   | Cormorant SC      | 600                                 | Small uppercase labels, category headings, decorative supporting text. Never functional UI text |
-| ui      | Inter             | 400, 600                            | Buttons, navigation, difficulty selectors, instructions, settings, puzzle clues and numbers     |
+Fonts are **theme assets**: the files, licenses and `@font-face` rules live with the `moonlit-oxblood` theme (`src/themes/moonlit-oxblood/fonts/`, see its [README](../src/themes/moonlit-oxblood/fonts/README.md)). The neutral theme and shared components are untouched; components read **semantic role tokens** and never name a font.
 
-The brief fixed the typefaces and (for Infant) the weights. **The other weights are my choices**, flagged for review: Upright 500 (the thin 300/400 cuts are fragile at card sizes), SC 600 (legibility at 14px), Inter 400 + 600 (600 is the existing button and control weight, `--nl-font-weight-medium`).
+| Role    | Typeface             | Weight loaded | Used for                                                                 |
+| ------- | -------------------- | ------------- | ------------------------------------------------------------------------ |
+| display | Boska (`'GG Boska'`) | 500           | Puzzle titles: collection cards, individual puzzle names                 |
+| heading | Boska (`'GG Boska'`) | 500           | Screen headings, section titles, modal headings, success messages        |
+| label   | Red Hat Display      | 600           | Small uppercase labels and category headings                             |
+| ui      | Red Hat Display      | 400, 600      | Body text, buttons, navigation, selectors, instructions, settings, clues |
+
+`--nl-font-weight-heading` and `--nl-font-weight-heading-soft` are both 500: Boska is approved at one weight, so the "soft" heading differs by size and context only. Red Hat Display 600 is the one added functional weight; it carries the existing emphasis role (`--nl-font-weight-medium`) and labels, which used Inter 600 and Cormorant SC 600, so no fake bold is synthesized.
 
 ### Tokens
 
-All optional (listed in `optionalThemeTokens`, `src/tokens/contract.ts`), so a theme that omits them is unaffected; components read them with a use-site fallback, e.g. `var(--nl-font-family-heading, var(--nl-font-family))`. The UI family is the existing `--nl-font-family`.
+Unchanged contract. All optional (listed in `optionalThemeTokens`, `src/tokens/contract.ts`); components read them with a use-site fallback, e.g. `var(--nl-font-family-heading, var(--nl-font-family))`.
 
 | Group            | Tokens                                                                                                                                                                                                    |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Families         | `--nl-font-family` (ui), `--nl-font-family-display`, `--nl-font-family-heading`, `--nl-font-family-label`                                                                                                 |
-| Weights          | `--nl-font-weight-display` (500), `--nl-font-weight-heading` (600), `--nl-font-weight-heading-soft` (400), `--nl-font-weight-label` (600), plus the existing `--nl-font-weight-medium` (600, ui emphasis) |
-| Responsive scale | `--nl-font-size-display-lg`, `-display-md`, `-heading-lg`, `-heading-md`, `-heading-sm`, `-label` (Inter keeps the existing `--nl-font-size-sm / md / lg`)                                                |
-| Rhythm           | `--nl-line-height-display` (1.3), `--nl-line-height-heading` (1.25), `--nl-letter-spacing-label` (0.14em)                                                                                                 |
+| Weights          | `--nl-font-weight-display` (500), `--nl-font-weight-heading` (500), `--nl-font-weight-heading-soft` (500), `--nl-font-weight-label` (600), plus the existing `--nl-font-weight-medium` (600, ui emphasis) |
+| Responsive scale | `--nl-font-size-display-lg`, `-display-md`, `-heading-lg`, `-heading-md`, `-heading-sm`, `-label` (unchanged)                                                                                             |
+| Rhythm           | `--nl-line-height-display` (1.3), `--nl-line-height-heading` (1.25), `--nl-letter-spacing-label` (0.14em) (unchanged)                                                                                     |
 
-Computed sizes (clamp-based, so they grow gently with the viewport):
-
-| Level      | 320px  | 375px  | 430px  | 1200px |
-| ---------- | ------ | ------ | ------ | ------ |
-| display-lg | 28.3px | 29.2px | 30.1px | 34px   |
-| display-md | 22.1px | 22.6px | 23.1px | 26px   |
-| heading-lg | 28.2px | 28.9px | 29.6px | 34px   |
-| heading-md | 22.2px | 22.6px | 23px   | 26px   |
-| heading-sm | 18.1px | 18.3px | 18.5px | 20px   |
-| label      | 14px   | 14px   | 14px   | 14px   |
-
-Cormorant has a small x-height, so its sizes run larger than Inter's to look balanced beside it. **Line heights are chosen from the fonts' metrics:** every face's content area is 1.21em, so 1.3 (display) and 1.25 (heading) leave room for tall ascenders and long descenders, even under `overflow: hidden` and `line-clamp`. A browser check asserts this.
+**Line heights still never clip.** Boska's ascent/descent box is 1.21em and every Latin glyph's ink stays inside it (highest 0.955em, lowest −0.240em), so 1.25 and 1.3 leave room under `overflow: hidden` and `line-clamp`. Red Hat Display's ink also stays within its own ascent/descent.
 
 ### Files, licensing and loading
 
-- Six WOFF2 files, about 147KB in total, normal style only, **Latin subset**, copied unmodified from the Fontsource 5.3.0 packages. All four families are **SIL Open Font License 1.1**; each license (with its copyright notice) ships next to the files, and `fonts/README.md` records provenance and SHA-256 hashes (a test checks them). Neither license declares a Reserved Font Name.
-- **Local only.** `src/` URLs are relative (`./fonts/...`); a test forbids network URLs and `@import`. Your bundler (Vite) emits the files as hashed assets. They are also exported as `@nightlogue-llc/ui-components/theme-assets/grim-glimmer/fonts/*`.
-- **Only what is used.** A test fails if a declared weight is not referenced by a token, or a token weight has no file. No italics are loaded; do not use italic styles in this theme (the browser would fake them).
-- `font-display: swap`, so text is always visible. The fallback stacks are Georgia / Times New Roman for the Cormorants and system sans for Inter. Family names are prefixed `GG ` (for example `'GG Cormorant Infant'`) so they cannot clash with another copy of the font.
-- **Light/dark:** typography does not change by mode (the role tokens are defined once on the theme scope, which both modes inherit).
-- **Limit:** Latin only. Characters outside the subset (Polish `ł`, Czech `ř`, Cyrillic, Greek) fall back to the stack. Add the `latin-ext` files before shipping a localization that needs them.
+- **Red Hat Display** 400 and 600: two original WOFF2 files from the founder's canonical folder, unmodified, **SIL OFL 1.1** (`OFL-red-hat-display.txt`). Hashes and provenance are in the fonts README; a test checks them. Exported with the theme as `@nightlogue-llc/ui-components/theme-assets/moonlit-oxblood/fonts/*`.
+- **Boska** 500 is under the **ITF Free Font License 2.0**, which forbids making the font available through a public repository or server and forbids subsetting or conversion. **Boska is never in the npm package.** The theme maps display and heading to `'GG Boska', serif` and each consumer declares the face: the app ships the original `Boska-Medium.woff2` and its license (GG-52), and Storybook serves the original file committed at `.storybook/static/fonts/` (outside `src/`, so never packaged), protected by Cloudflare Access in the hosted build. Keep that file only while the repository is private. A test fails if a Boska file appears anywhere else or a `GG Boska` `@font-face` enters library CSS, and the Storybook build check fails if Boska appears anywhere but `fonts/Boska-Medium.woff2`.
+- Without the Boska face (for example a build where `.storybook/static/fonts/Boska-Medium.woff2` is not yet committed), headings show the generic serif. No lookalike face is substituted.
+- **Local only.** Relative URLs, no network fonts, no `@import` (tested). `font-display: swap`.
+- **Light/dark:** typography does not change by mode.
+- **Limits:** Red Hat Display covers Latin, Latin-1 and Latin Extended-A. No italics are loaded; do not use italic styles in this theme.
 
 ### The wordmark
 
-The Grim & Glimmer wordmark is artwork owned by the app. These font decisions apply to application typography only, and nothing in this library typesets the wordmark.
+The Arcanthology wordmark is `createWordmark()` in `projects/grim-glimmer` (see [grim-glimmer-integration.md](grim-glimmer-integration.md#wordmark)). It is outlined vector artwork in `currentColor`, generated from Boska 500 (name) and Red Hat Display 400 ("Puzzle Collection" subline) by `scripts/brand/generate-arcanthology-wordmark.py`, so it needs no font at runtime. The FFL permits wordmarks made with the font. Standalone light and dark SVGs are in `src/projects/grim-glimmer/assets/arcanthology-{wordmark,lockup}-{light,dark}.svg`. The superseded Grim & Glimmer PNG wordmarks are archived in `stories/projects/grim-glimmer/assets/archive/`.
+
+No formal trademark clearance has been performed; this covers private development only.
 
 ## Optional theme hooks
 

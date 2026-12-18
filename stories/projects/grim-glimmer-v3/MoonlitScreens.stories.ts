@@ -2,8 +2,18 @@ import type { Meta, StoryObj } from '@storybook/html-vite';
 import { screen, type Screen } from './screen-fixtures.js';
 import { el } from '../../lib/dom.js';
 const meta = {
-  title: 'Projects/Grim & Glimmer/V3/Moonlit Oxblood',
-  parameters: { nlStage: 'self' },
+  title: 'Projects/Arcanthology/V3/Moonlit Oxblood',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v3-moonlit-oxblood',
+  parameters: {
+    nlStage: 'self',
+    docs: {
+      description: {
+        component:
+          'Historical baseline (palette review). The Home fixture keeps the former product name, Grim & Glimmer, as recorded; the current name and wordmark are in Projects / Arcanthology / Brand Identity.',
+      },
+    },
+  },
   args: { screen: 'Home' as Screen },
   argTypes: {
     screen: {

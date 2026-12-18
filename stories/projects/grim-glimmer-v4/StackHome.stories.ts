@@ -3,7 +3,9 @@ import { fn } from 'storybook/test';
 import { compareModes } from '../../lib/stage.js';
 import { createStackHome, type StackHomeOptions } from './deck-fixtures.js';
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/Home/StackHome',
+  title: 'Projects/Arcanthology/V4/Home/StackHome',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-home-stackhome',
   parameters: { nlTheme: 'moonlit-oxblood', nlStage: 'bleed' },
   args: {
     initialCard: 0,

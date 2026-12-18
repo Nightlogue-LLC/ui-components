@@ -4,7 +4,9 @@ import { THEME } from './shared.js';
 import { mainScreenDemo } from './main-screen-demo.js';
 
 const meta = {
-  title: 'Projects/Grim & Glimmer/V3/Achievements',
+  title: 'Projects/Arcanthology/V3/Achievements',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v3-achievements',
   parameters: {
     nlTheme: THEME,
     nlStage: 'self',

@@ -3,7 +3,9 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 import { createInteractionDemo, type InteractionOptions } from './interaction.js';
 import { compareModes } from '../../lib/stage.js';
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/Interaction/ZoomPan',
+  title: 'Projects/Arcanthology/V4/Interaction/ZoomPan',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-interaction-zoompan',
   parameters: { nlTheme: 'moonlit-oxblood', nlStage: 'bleed' },
   args: {
     size: 15,

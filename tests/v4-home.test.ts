@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { wordmarkLockupViewBox } from '../src/projects/grim-glimmer/wordmark-paths.js';
 import {
   canonicalDate,
   getDailySeed,
@@ -160,7 +161,7 @@ describe('Tarot structure and full Home', () => {
     expect(createStatusLine(Infinity, 5).hidden).toBe(true);
     expect(createStatusLine(14).textContent).toBe('14 solved');
   });
-  it('keeps original wordmark URLs/crop, 5 ambient stars, explicit daily opt-in and mock navigation', () => {
+  it('uses the Arcanthology lockup, 5 ambient stars, explicit daily opt-in and mock navigation', () => {
     const onNavigate = vi.fn();
     const root = createHome({
       dailyEnabled: true,
@@ -170,9 +171,13 @@ describe('Tarot structure and full Home', () => {
       onNavigate,
     });
     document.body.append(root);
-    expect(root.querySelectorAll('.gg-v4-home-logo image')).toHaveLength(2);
+    // Approved Arcanthology lockup (UICOMP-22): one vector image, no raster wordmark.
+    const logo = root.querySelectorAll('.gg-v4-home-logo [role="img"]');
+    expect(logo).toHaveLength(1);
+    expect(logo[0]!.getAttribute('aria-label')).toBe('Arcanthology — Puzzle Collection');
+    expect(root.querySelectorAll('.gg-v4-home-logo image')).toHaveLength(0);
     expect(root.querySelector('.gg-v4-home-logo svg')?.getAttribute('viewBox')).toBe(
-      '237 949 1533 247',
+      wordmarkLockupViewBox.join(' '),
     );
     expect(root.querySelectorAll('.gg-v4-ambient-star')).toHaveLength(5);
     expect(root.querySelector('.gg-v4-daily')?.hasAttribute('hidden')).toBe(false);

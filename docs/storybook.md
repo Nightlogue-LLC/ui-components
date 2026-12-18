@@ -27,16 +27,16 @@ If you only need phone-sized layout, the **Viewport** toolbar is safer: it resiz
 
 The sidebar comes from each story's `title`. New groups and projects need no change to shared code.
 
-| Sidebar                                  | Contents                                                                                                                            |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| **Introduction**                         | How to use the catalog                                                                                                              |
-| **Foundations / Tokens & Typography**    | Theme contract colors, foundation tokens and typography roles, as the selected theme resolves them                                  |
-| **Components / Actions**                 | Button, IconButton                                                                                                                  |
-| **Components / Surfaces**                | Card                                                                                                                                |
-| **Components / Inputs**                  | Select, SegmentedControl                                                                                                            |
-| **Components / Overlays**                | Bottom Sheet, Dialog                                                                                                                |
-| **Components / Feedback**                | Badge                                                                                                                               |
-| **Projects / Grim & Glimmer / Showcase** | Current V4 Home first, then linked V4 prototypes, Feature Expansion experiments, and historical V3 stories (original URLs retained) |
+| Sidebar                                | Contents                                                                                                                            |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **Introduction**                       | How to use the catalog                                                                                                              |
+| **Foundations / Tokens & Typography**  | Theme contract colors, foundation tokens and typography roles, as the selected theme resolves them                                  |
+| **Components / Actions**               | Button, IconButton                                                                                                                  |
+| **Components / Surfaces**              | Card                                                                                                                                |
+| **Components / Inputs**                | Select, SegmentedControl                                                                                                            |
+| **Components / Overlays**              | Bottom Sheet, Dialog                                                                                                                |
+| **Components / Feedback**              | Badge                                                                                                                               |
+| **Projects / Arcanthology / Showcase** | Current V4 Home first, then linked V4 prototypes, Feature Expansion experiments, and historical V3 stories (original URLs retained) |
 
 Files live in `stories/<group>/<Name>.stories.ts`. Story-only helpers are in `stories/lib/` (theme parsing, contrast math, the mock board generator, the side-by-side comparison helper) and story-only CSS in `stories/story-styles.css`; none of it is part of the package.
 
@@ -154,8 +154,12 @@ The custom gallery was removed only after every story and behavior below was rep
 - `npm audit` reports the same single moderate `minimatch` advisory as before; Storybook adds no new advisory, only more packages in the affected tree. It is dev tooling only.
 - Storybook's static build warns about chunks over 500 kB; acceptable for an internal catalog.
 
-## Current Grim & Glimmer reference
+## Current Arcanthology reference
 
-Use **Projects / Grim & Glimmer / V3**. Moonlit Oxblood is authoritative.
+Arcanthology is the product formerly named Grim & Glimmer. Sidebar titles changed in UICOMP-22; every renamed story keeps its original ID, so `projects-grim-glimmer-…` links still open. **Projects / Arcanthology / Brand Identity** shows the wordmark, lockup, typography and which fonts the build loaded.
+
+**Boska (headings) in Storybook.** The original `Boska-Medium.woff2` is committed at `.storybook/static/fonts/`. `staticDirs: ['./static']` serves it at `/fonts/Boska-Medium.woff2`, and `.storybook/main.ts` declares the `GG Boska` face in the preview head with that root-relative URL. The folder is outside `src/`, so `scripts/build.mjs` never copies it into `dist/` and the npm package never contains it. In the hosted build, Cloudflare Access is what keeps the file private ([hosting steps](storybook-cloudflare.md)). Keep the file only while the repository is private (ITF FFL 2.0). If the file is not committed, no face is declared and headings use the serif fallback.
+
+Use **Projects / Arcanthology / V3**. Moonlit Oxblood is authoritative.
 Files ending `.stories.ts.archive` retain historical examples outside active discovery.
 Public APIs keep `projects/grim-glimmer` imports. See [the consolidation audit](v3-consolidation-audit.md).

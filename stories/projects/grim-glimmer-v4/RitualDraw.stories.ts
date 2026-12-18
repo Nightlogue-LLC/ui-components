@@ -9,7 +9,9 @@ import {
 } from './ritual-draw.js';
 import { monthDates, MONTHS } from './month-model.js';
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/DailyDraw/Ritual',
+  title: 'Projects/Arcanthology/V4/DailyDraw/Ritual',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-dailydraw-ritual',
   parameters: {
     nlTheme: 'moonlit-oxblood',
     docs: {

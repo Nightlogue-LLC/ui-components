@@ -4,7 +4,9 @@ import { compareModes } from '../../lib/stage.js';
 import { type HomeOptions } from './home.js';
 import { createHomeNav } from './home-parts.js';
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/Home/BottomNav',
+  title: 'Projects/Arcanthology/V4/Home/BottomNav',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-home-bottomnav',
   parameters: { nlTheme: 'moonlit-oxblood', nlStage: 'bleed' },
   args: {
     reducedMotion: false,

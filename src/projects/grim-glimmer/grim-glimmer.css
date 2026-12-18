@@ -16,7 +16,8 @@
 @import './editorial.css';
 
 /*
- * Grim & Glimmer project compositions (see index.ts).
+ * Arcanthology (formerly Grim & Glimmer) project compositions (see index.ts). Class names keep
+ * the original `nl-grim-glimmer-` prefix for compatibility.
  *
  * Rules for this file:
  *  - every selector contains an `nl-grim-glimmer-` class (it must never restyle shared classes
@@ -25,6 +26,23 @@
  *  - geometry stays sharp: sizes and radii come from tokens (5px radius in this theme).
  * Load order does not matter: shared-class selectors below are doubled with a project class.
  */
+
+/* --- Arcanthology wordmark (wordmark.ts) ---------------------------------------------------- */
+/* Outlined vector art in currentColor: the theme text color gives light and dark. Width is set by
+   the container; height follows the aspect ratio, so the type is never stretched or squeezed. */
+.nl-grim-glimmer-wordmark {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  color: var(--nl-grim-glimmer-wordmark-color, var(--nl-color-text));
+  line-height: 0;
+}
+.nl-grim-glimmer-wordmark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
 
 /* --- Puzzle board (previews, tutorial demo, mock game board) ------------------------------- */
 .nl-grim-glimmer-board {

@@ -55,7 +55,9 @@ function build(args: Args): HTMLElement {
   return host;
 }
 const meta = {
-  title: 'Projects/Grim & Glimmer/V3/Completion',
+  title: 'Projects/Arcanthology/V3/Completion',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v3-completion',
   parameters: {
     nlTheme: 'moonlit-oxblood',
     nlStage: 'bleed',

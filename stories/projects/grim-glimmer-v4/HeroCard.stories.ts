@@ -9,7 +9,9 @@ function part(card: HTMLElement) {
   return node;
 }
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/Home/HeroCard',
+  title: 'Projects/Arcanthology/V4/Home/HeroCard',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-home-herocard',
   parameters: { nlTheme: 'moonlit-oxblood', nlStage: 'bleed' },
   args: {
     reducedMotion: false,

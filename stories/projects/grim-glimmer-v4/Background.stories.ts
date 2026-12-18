@@ -3,7 +3,9 @@ import { fn } from 'storybook/test';
 import { compareModes } from '../../lib/stage.js';
 import { createBackgroundPreview, type SupportOptions } from './home-support.js';
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/Atmosphere/Background',
+  title: 'Projects/Arcanthology/V4/Atmosphere/Background',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-atmosphere-background',
   parameters: { nlTheme: 'moonlit-oxblood', nlStage: 'bleed' },
   args: {
     reducedMotion: false,

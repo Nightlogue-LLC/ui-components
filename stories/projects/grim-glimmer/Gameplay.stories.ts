@@ -173,7 +173,9 @@ function gameScreen(initialDifficulty = 'easy'): HTMLElement {
 }
 
 const meta = {
-  title: 'Projects/Grim & Glimmer/V3/Gameplay',
+  title: 'Projects/Arcanthology/V3/Gameplay',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v3-gameplay',
   tags: ['autodocs'],
   parameters: {
     nlTheme: THEME,

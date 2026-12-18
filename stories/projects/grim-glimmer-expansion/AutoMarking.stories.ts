@@ -4,7 +4,9 @@ import { createGameplayDemo, type GameplayDemoOptions } from './gameplay-demo.js
 import { compareModes } from '../../lib/stage.js';
 
 const meta = {
-  title: 'Projects/Grim & Glimmer/Feature Expansion/Auto-marking',
+  title: 'Projects/Arcanthology/Feature Expansion/Auto-marking',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-feature-expansion-auto-marking',
   parameters: {
     nlTheme: 'moonlit-oxblood',
     nlStage: 'bleed',

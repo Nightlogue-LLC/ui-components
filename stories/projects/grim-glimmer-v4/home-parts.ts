@@ -2,6 +2,7 @@ import { createCard } from '../../../src/components/card/index.js';
 import { createButton } from '../../../src/components/button/index.js';
 import { createIcon } from '../../../src/components/icon/index.js';
 import { createBottomNav } from '../../../src/components/bottom-nav/index.js';
+import { createWordmark } from '../../../src/projects/grim-glimmer/index.js';
 import { previewBoard } from '../grim-glimmer/shared.js';
 import { el } from '../../lib/dom.js';
 import {
@@ -35,27 +36,10 @@ export function createArchFrame(content: Node) {
 }
 export function createHomeLogo(options: { tagline?: boolean } = {}) {
   const root = el('header', { className: 'gg-v4-home-logo' });
-  const mark = el('div', { className: 'sb-gg-wordmark' });
-  mark.setAttribute('role', 'img');
-  mark.setAttribute('aria-label', 'Grim & Glimmer');
-  for (const mode of ['light', 'dark'] as const) {
-    const svg = svgPart('svg', {
-      viewBox: '237 949 1533 247',
-      class: `sb-gg-wordmark__${mode}`,
-      'aria-hidden': 'true',
-    });
-    svg.append(
-      svgPart('image', {
-        width: '2000',
-        height: '2000',
-        href:
-          mode === 'light'
-            ? new URL('../grim-glimmer/assets/wordmark-light.png', import.meta.url).href
-            : new URL('../grim-glimmer/assets/wordmark-dark.png', import.meta.url).href,
-      }),
-    );
-    mark.append(svg);
-  }
+  // Arcanthology lockup (name + existing "Puzzle Collection" subline) from the shared product
+  // layer: outlined vector art in currentColor, so one element serves light and dark.
+  const mark = createWordmark({ subline: true });
+  mark.classList.add('sb-gg-wordmark');
   root.append(mark);
   if (options.tagline !== false)
     root.append(el('p', { className: 'gg-v4-home-tagline', text: 'The Puzzle Collection' }));
