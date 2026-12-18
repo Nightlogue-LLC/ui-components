@@ -228,11 +228,11 @@ const specs = [
   '${name}/projects/grim-glimmer.css',
   '${name}/themes/neutral.css',
   '${name}/themes/moonlit-oxblood.css',
-  '${name}/theme-assets/moonlit-oxblood/fonts/inter-latin-400-normal.woff2',
+  '${name}/theme-assets/moonlit-oxblood/fonts/RedHatDisplay-Regular.woff2',
 ];
 for (const s of specs) import.meta.resolve(s);
 const project = await import('${name}/projects/grim-glimmer');
-for (const fn of ['createRitualDraw','createMonthCard','createMonthArt','createMonthCollection','createCompletionSheet','createCompletionSequence','createBoardInteractions','createGuidedTutorialDialog','destroyGuidedTutorialDialog','createTarotDeck','createTarotDeckCard','updateTarotDeckCard','createTarotHome','createGameplayMotion','createTarotGameplayHeader','createCluedBoard','updateCluedBoard','createGameControlRow','updateGameControlRow','createGameToolToggle','updateGameToolToggle']) {
+for (const fn of ['createRitualDraw','createMonthCard','createMonthArt','createMonthCollection','createCompletionSheet','createCompletionSequence','createBoardInteractions','createGuidedTutorialDialog','destroyGuidedTutorialDialog','createTarotDeck','createTarotDeckCard','updateTarotDeckCard','createTarotHome','createGameplayMotion','createTarotGameplayHeader','createCluedBoard','updateCluedBoard','createGameControlRow','updateGameControlRow','createGameToolToggle','updateGameToolToggle','createWordmark']) {
   if (typeof project[fn] !== 'function') throw new Error(fn + ' missing');
 }
 const lib = await import('${name}');
@@ -301,8 +301,11 @@ document.body.append(createButton({ label: 'Smoke' }));
   ]) {
     if (!both.css.includes(needle)) throw new Error(`bundled consumer CSS is missing ${needle}`);
   }
-  if (both.fonts.length !== 6)
-    throw new Error(`expected 6 bundled .woff2 files, got ${both.fonts.length}`);
+  // Red Hat Display 400 and 600. Boska is never bundled: the private consumer supplies it.
+  if (both.fonts.length !== 2)
+    throw new Error(`expected 2 bundled .woff2 files, got ${both.fonts.length}`);
+  if (both.fonts.some((f) => /boska/i.test(f)))
+    throw new Error('Boska must not be bundled by the public library');
   if (/url\(\s*(https?:)?\/\//.test(both.css))
     throw new Error('bundled CSS references a network URL');
 

@@ -49,7 +49,7 @@ const preview: Preview = {
           'Foundations',
           'Components',
           'Projects',
-          ['Grim & Glimmer', ['Showcase', 'V4', 'Feature Expansion', 'V3']],
+          ['Arcanthology', ['Showcase', 'Brand Identity', 'V4', 'Feature Expansion', 'V3']],
         ],
         method: 'alphabetical',
       },

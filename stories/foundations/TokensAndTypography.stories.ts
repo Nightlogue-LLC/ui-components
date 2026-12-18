@@ -181,8 +181,8 @@ values update, and only the stage changes (theme CSS is scoped to \`[data-nl-the
 - **Foundation tokens:** neutral structural defaults (spacing, shape, control sizes, motion) that any theme may override.
 - **Typography roles:** optional semantic tokens (${optionalThemeTokens.filter((t) => t.includes('font-family')).join(', ')}, ...). Components read them with a fallback to the UI font, so every component works in every theme.
 
-Fonts are theme assets: the neutral theme uses system fonts, and the Grim & Glimmer theme bundles Cormorant and
-Inter. See **Projects / Grim & Glimmer / Foundations**.
+Fonts are theme assets: the neutral theme uses system fonts, and the Arcanthology (\`moonlit-oxblood\`) theme bundles
+Red Hat Display and maps headings to Boska, which its private product layer supplies. See **Projects / Arcanthology / Brand Identity**.
 `,
       },
     },

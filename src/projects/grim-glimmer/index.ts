@@ -1,5 +1,6 @@
 export { createPuzzleGlyph } from './glyphs.js';
-// Grim & Glimmer project-specific compositions. Import from
+// Arcanthology (formerly Grim & Glimmer) project-specific compositions. The import path keeps
+// its original `grim-glimmer` name for compatibility. Import from
 // '@nightlogue-llc/ui-components/projects/grim-glimmer' (and its .css). Built from shared
 // components; contains no game engine, persistence, or final artwork.
 export { createBoard, updateBoard, createCluedBoard, updateCluedBoard } from './board.js';
@@ -188,3 +189,6 @@ export type {
   GestureDemonstrationOptions,
   GestureDemonstration,
 } from './gesture-demonstration.js';
+
+export { createWordmark, ARCANTHOLOGY_NAME, ARCANTHOLOGY_SUBLINE } from './wordmark.js';
+export type { WordmarkOptions } from './wordmark.js';

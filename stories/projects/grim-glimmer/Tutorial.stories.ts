@@ -9,7 +9,9 @@ import {
 import { TUTORIAL_LESSONS } from './tutorial-lessons.js';
 
 const meta = {
-  title: 'Projects/Grim & Glimmer/V3/Tutorial',
+  title: 'Projects/Arcanthology/V3/Tutorial',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v3-tutorial',
   parameters: { nlTheme: 'moonlit-oxblood' },
   args: { initialLesson: 0, onDone: fn() },
   argTypes: { initialLesson: { control: 'select', options: TUTORIAL_LESSONS.map((_, i) => i) } },

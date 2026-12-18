@@ -50,7 +50,9 @@ function settingsScreen(): HTMLElement {
 }
 
 const meta = {
-  title: 'Projects/Grim & Glimmer/V3/App Settings',
+  title: 'Projects/Arcanthology/V3/App Settings',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v3-app-settings',
   tags: ['autodocs'],
   parameters: {
     nlTheme: THEME,

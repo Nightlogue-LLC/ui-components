@@ -3,7 +3,9 @@ import { fn } from 'storybook/test';
 import { compareModes } from '../../lib/stage.js';
 import { createHeaderPreview, type SupportOptions } from './home-support.js';
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/Header/PuzzleHeader',
+  title: 'Projects/Arcanthology/V4/Header/PuzzleHeader',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-header-puzzleheader',
   parameters: {
     nlTheme: 'moonlit-oxblood',
     nlStage: 'bleed',

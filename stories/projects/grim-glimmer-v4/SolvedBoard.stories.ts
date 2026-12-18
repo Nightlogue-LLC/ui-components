@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from '@storybook/html-vite';
 import { createVictoryPreview, type VictoryOptions } from './victory.js';
 import { compareModes } from '../../lib/stage.js';
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/Victory/SolvedBoard',
+  title: 'Projects/Arcanthology/V4/Victory/SolvedBoard',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-victory-solvedboard',
   parameters: { nlTheme: 'moonlit-oxblood', nlStage: 'bleed' },
   args: { size: 6 },
   argTypes: { size: { control: 'select', options: [6, 15] } },

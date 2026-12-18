@@ -16,7 +16,9 @@ const build = (args: Args) =>
     hint: false,
   });
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/Board/Clues',
+  title: 'Projects/Arcanthology/V4/Board/Clues',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-board-clues',
   parameters: {
     nlTheme: 'moonlit-oxblood',
     nlStage: 'bleed',

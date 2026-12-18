@@ -8,7 +8,9 @@ interface Args {
   specimen: 'placed' | 'tentative' | 'hint';
 }
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/Board/Frame review',
+  title: 'Projects/Arcanthology/V4/Board/Frame review',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-board-frame-review',
   parameters: { nlTheme: 'moonlit-oxblood', nlStage: 'self' },
   args: { specimen: 'placed' },
   argTypes: { specimen: { control: 'select', options: ['placed', 'tentative', 'hint'] } },

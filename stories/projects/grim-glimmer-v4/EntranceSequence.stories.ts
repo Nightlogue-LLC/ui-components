@@ -3,7 +3,9 @@ import { fn } from 'storybook/test';
 import { compareModes } from '../../lib/stage.js';
 import { createEntrancePreview, type HomeOptions } from './home.js';
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/Home/EntranceSequence',
+  title: 'Projects/Arcanthology/V4/Home/EntranceSequence',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-home-entrancesequence',
   parameters: { nlTheme: 'moonlit-oxblood', nlStage: 'bleed' },
   args: {
     reducedMotion: false,

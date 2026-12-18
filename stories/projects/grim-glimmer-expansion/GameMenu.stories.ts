@@ -3,7 +3,9 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 import { createOverlayPreview, type FlowOptions } from './menu-fixtures.js';
 import { compareModes } from '../../lib/stage.js';
 const meta = {
-  title: 'Projects/Grim & Glimmer/Feature Expansion/GameMenu',
+  title: 'Projects/Arcanthology/Feature Expansion/GameMenu',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-feature-expansion-gamemenu',
   parameters: { nlTheme: 'moonlit-oxblood', nlStage: 'bleed' },
   args: {
     reducedMotion: false,

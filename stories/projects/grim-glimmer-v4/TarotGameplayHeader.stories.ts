@@ -9,7 +9,9 @@ import {
 } from './tarot-header-fixtures.js';
 import { PUZZLE_IDENTITIES, createTarotGameplayHeader } from './tarot-header.js';
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/Header/TarotGameplayHeader',
+  title: 'Projects/Arcanthology/V4/Header/TarotGameplayHeader',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-header-tarotgameplayheader',
   parameters: {
     nlTheme: 'moonlit-oxblood',
     nlStage: 'bleed',

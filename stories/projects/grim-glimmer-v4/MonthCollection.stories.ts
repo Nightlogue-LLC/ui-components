@@ -5,7 +5,9 @@ import { createMonthCollection } from './month-collection.js';
 import { MONTHS, monthDates } from './month-model.js';
 type Args = Parameters<typeof createMonthCollection>[0];
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/Monthly/Collection',
+  title: 'Projects/Arcanthology/V4/Monthly/Collection',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-monthly-collection',
   parameters: { nlTheme: 'moonlit-oxblood' },
   args: {
     manifests: MONTHS,

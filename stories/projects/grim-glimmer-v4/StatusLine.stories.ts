@@ -4,7 +4,9 @@ import { compareModes } from '../../lib/stage.js';
 import { type HomeOptions } from './home.js';
 import { createStatusLine } from './home-parts.js';
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/Home/StatusLine',
+  title: 'Projects/Arcanthology/V4/Home/StatusLine',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-home-statusline',
   parameters: { nlTheme: 'moonlit-oxblood', nlStage: 'bleed' },
   args: {
     reducedMotion: false,

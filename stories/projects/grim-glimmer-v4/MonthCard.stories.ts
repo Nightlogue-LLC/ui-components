@@ -7,7 +7,9 @@ import { MONTHS, monthDates } from './month-model.js';
 const november = MONTHS[1]!,
   dates = monthDates(november.monthKey);
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/Monthly/MonthCard',
+  title: 'Projects/Arcanthology/V4/Monthly/MonthCard',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-monthly-monthcard',
   parameters: {
     nlTheme: 'moonlit-oxblood',
     docs: {

@@ -6,7 +6,7 @@ import {
 } from '../../../src/projects/grim-glimmer/index.js';
 import { mockBoard } from '../../lib/mock-board.js';
 
-/** Theme the Grim & Glimmer stories use by default (the toolbar can still switch it). */
+/** Theme the Arcanthology stories use by default (the toolbar can still switch it). */
 export const THEME = 'moonlit-oxblood';
 
 /** A tiny static pattern for card previews: a few given pieces, one placed. Placeholder only. */

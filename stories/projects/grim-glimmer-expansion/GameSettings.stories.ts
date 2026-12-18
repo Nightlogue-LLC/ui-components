@@ -8,7 +8,9 @@ import {
 import { compareModes } from '../../lib/stage.js';
 
 const meta = {
-  title: 'Projects/Grim & Glimmer/Feature Expansion/Game Settings',
+  title: 'Projects/Arcanthology/Feature Expansion/Game Settings',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-feature-expansion-game-settings',
   parameters: {
     nlTheme: 'moonlit-oxblood',
     nlStage: 'bleed',

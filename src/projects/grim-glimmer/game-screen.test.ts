@@ -128,7 +128,7 @@ describe('Two-layer mobile gameplay navigation', () => {
       onSettings: settings,
     });
     expect(appHeader.querySelectorAll('button')).toHaveLength(2);
-    expect(appHeader.getAttribute('aria-label')).toContain('Grim');
+    expect(appHeader.getAttribute('aria-label')).toBe('Arcanthology navigation');
     const [backButton, settingsButton] = [...appHeader.querySelectorAll('button')];
     backButton!.click();
     settingsButton!.click();

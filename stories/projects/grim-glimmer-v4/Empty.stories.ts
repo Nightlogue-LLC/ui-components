@@ -3,7 +3,9 @@ import { fn } from 'storybook/test';
 import { compareModes } from '../../lib/stage.js';
 import { createEmpty, type SupportOptions } from './home-support.js';
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/States/Empty',
+  title: 'Projects/Arcanthology/V4/States/Empty',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-states-empty',
   parameters: { nlTheme: 'moonlit-oxblood', nlStage: 'bleed' },
   args: {
     reducedMotion: false,

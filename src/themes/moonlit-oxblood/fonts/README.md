@@ -1,40 +1,67 @@
-# Grim & Glimmer font files
+# Arcanthology font files
 
-These are theme assets: only the `grim-glimmer` theme loads them. Shared components never reference them; they read semantic typography tokens (`--nl-font-family-*`, see `src/tokens/contract.ts`) that this theme maps to these families.
+These are theme assets: only the `moonlit-oxblood` theme (Arcanthology, formerly Grim & Glimmer) loads them. Shared components never reference them; they read semantic typography tokens (`--nl-font-family-*`, see `src/tokens/contract.ts`) that this theme maps to these families.
 
-All four families are licensed under the **SIL Open Font License 1.1**. Each license file below is the unmodified `LICENSE` from the corresponding Fontsource package and carries the copyright notice the OFL requires when redistributing.
+Approved identity (founder decision, 2026-12-17): **wordmark and headings in Boska 500, body and functional text in Red Hat Display 400.**
 
-| Role                            | Family            | File used                            | Weight | License file                |
-| ------------------------------- | ----------------- | ------------------------------------ | ------ | --------------------------- |
-| Puzzle titles                   | Cormorant Upright | `cormorant-upright-latin-500-normal` | 500    | `OFL-cormorant-upright.txt` |
-| Primary headings                | Cormorant Infant  | `cormorant-infant-latin-600-normal`  | 600    | `OFL-cormorant-infant.txt`  |
-| Primary headings (softer, soft) | Cormorant Infant  | `cormorant-infant-latin-400-normal`  | 400    | `OFL-cormorant-infant.txt`  |
-| Editorial labels                | Cormorant SC      | `cormorant-sc-latin-600-normal`      | 600    | `OFL-cormorant-sc.txt`      |
-| Functional UI                   | Inter             | `inter-latin-400-normal`             | 400    | `OFL-inter.txt`             |
-| Functional UI (emphasis)        | Inter             | `inter-latin-600-normal`             | 600    | `OFL-inter.txt`             |
+| Role                         | Family             | File                           | Weight | License                                    |
+| ---------------------------- | ------------------ | ------------------------------ | ------ | ------------------------------------------ |
+| Functional UI and body       | Red Hat Display    | `RedHatDisplay-Regular.woff2`  | 400    | SIL OFL 1.1, `OFL-red-hat-display.txt`     |
+| UI emphasis and small labels | Red Hat Display    | `RedHatDisplay-SemiBold.woff2` | 600    | SIL OFL 1.1, `OFL-red-hat-display.txt`     |
+| Display and headings         | Boska (`GG Boska`) | **not in this repository**     | 500    | ITF Free Font License (FFL) 2.0, see below |
+
+The 600 weight is the only functional weight added. It carries the theme's existing emphasis role (`--nl-font-weight-medium`, buttons and controls, and `--nl-font-weight-label`), which previously used Inter 600. Without a real 600 the browser would synthesize a fake bold.
 
 ## Provenance
 
-- Source: the `@fontsource/cormorant-upright`, `@fontsource/cormorant-infant`, `@fontsource/cormorant-sc` and `@fontsource/inter` npm packages, version 5.3.0 (all declare `OFL-1.1`).
-- The files are copied **as published**: WOFF2, normal style, **Latin subset** (Basic Latin and Latin-1 Supplement plus common punctuation, currency and typographic symbols). We did no further subsetting or modification.
-- Only the weights listed above are shipped, because only those are used (a test enforces that every declared weight is referenced by a token).
+- Source: the founder's canonical Drive folders, `RedHatDisplay_Complete/Fonts/WEB/fonts/` and `Boska_Complete/Fonts/WEB/fonts/`. The license files there are `RedHatDisplay_Complete/License/OFL.txt` and `Boska_Complete/License/FFL.txt`.
+- Name table: `Red Hat Display` Version 1.021, "Copyright 2021 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont)", OS/2 weight class 400 and 600.
+- The files are copied **unmodified**, under their original names: no subsetting, conversion or renaming. `OFL-red-hat-display.txt` is the supplied `OFL.txt`, byte for byte.
+- `unicode-range` on each `@font-face` lists the font's real character map, so it changes nothing about which characters render.
 
 SHA-256 of the shipped files (to detect accidental changes):
 
 ```
-8dfad6e1799f90c571919734e9b9c6d87673f38a6b9b0025751994a861fa956a  cormorant-infant-latin-400-normal.woff2
-fea204fe067da76892ffed31eeedbf43384f58b9bafbaa1583ed7da5c10b5d42  cormorant-infant-latin-600-normal.woff2
-12e0111fadbbbd005472837880657dd323d93441ac4b09cbdb34ebd6e8614fff  cormorant-sc-latin-600-normal.woff2
-26671b8a788d5af0e47a34f284e64b57e696a14c808ee730375571d0cff315ab  cormorant-upright-latin-500-normal.woff2
-8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc  inter-latin-400-normal.woff2
-f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a  inter-latin-600-normal.woff2
+8a18fba0370e5831324d2fbe816efe860aa64dfbb913470a373deb14dbd252a3  RedHatDisplay-Regular.woff2
+4be1086478b5d3a6ee39758afa7fda8984101cd133a4578374275e9343d0d48d  RedHatDisplay-SemiBold.woff2
 ```
+
+## Boska: why it is not here
+
+This repository is **public**. FFL 2.0 §02 forbids making the font software available through a "repository … publicly accessible servers" and forbids subsetting or format conversion. Self-hosting and embedding in Nightlogue's own apps is allowed (§01). Logos and wordmarks made with the font are allowed and are not derivative works.
+
+So:
+
+- The theme maps `--nl-font-family-display` and `--nl-font-family-heading` to `'GG Boska', serif` and declares **no** `@font-face` for it. A test (`tests/fonts.test.ts`) fails if a Boska file or a `GG Boska` `@font-face` appears in this repository.
+- The **private** consumer supplies the face. The app (gothic-cozy-puzzles, private) ships the original `Boska-Medium.woff2` with the FFL and declares:
+
+  ```css
+  @font-face {
+    font-family: 'GG Boska';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('<app path>/Boska-Medium.woff2') format('woff2');
+  }
+  ```
+
+  Expected file: `Boska-Medium.woff2`, "Boska Medium" Version 1.0, weight class 500, SHA-256 `a9e390c3084d65f39c102889ecf80ed4c6637f2a37838d3cf30f3b7f87a7a7fa`.
+
+- **Local Storybook** loads the same declaration only when a licensed copy is placed at `.private-fonts/Boska-Medium.woff2` (git-ignored). CI never loads it, and `check-storybook-build.mjs` fails if Boska appears in a CI build.
+- Without the face (for example in the SSO-protected Vercel branch preview built from Git), headings render in the generic serif. No lookalike is substituted.
+- The **wordmark** does not depend on the font at runtime. It is outlined vector artwork (`src/projects/grim-glimmer/wordmark-paths.ts`, `assets/arcanthology-*.svg`), generated by `scripts/brand/generate-arcanthology-wordmark.py`.
+
+No formal trademark clearance has been performed. This covers private development, not public release.
+
+## Retired faces
+
+Cormorant Upright, Cormorant Infant, Cormorant SC and Inter (all OFL, from Fontsource 5.3.0) were the Grim & Glimmer typography. They were removed from the theme when Arcanthology was adopted (UICOMP-22) and remain in Git history at commit `4039d9d` (`src/themes/moonlit-oxblood/fonts/`) with their licenses and hashes. Historical stories that named them (`stories/reference-gallery.css`) now fall back to generic families.
 
 ## Known limits
 
-- **Latin only.** Characters outside the subset (for example Polish `ł`, Czech `ř`, Cyrillic, Greek) fall back to the next family in the stack (Georgia or system sans). Add the matching `latin-ext` files (and `@font-face` rules with their `unicode-range`) before shipping a localization that needs them.
-- Cormorant has no italic in Upright and we do not load Infant or Inter italics: italics would be synthesized by the browser. Do not use italic styles in this theme until real italics are added.
+- Red Hat Display covers Latin, Latin-1 and Latin Extended-A plus common punctuation. Other scripts fall back to the system sans-serif.
+- No italics are loaded. Do not use italic styles in this theme until real italics are added.
 
 ## Changing a font or weight
 
-Replace the file here, update the matching `@font-face` in `../grim-glimmer.css` and the table and hashes above. Keep the license file with it.
+Replace the file here, update the matching `@font-face` in `../moonlit-oxblood.css`, and update the table and hashes above. Keep the license file with it. Never add a Boska file to this repository.

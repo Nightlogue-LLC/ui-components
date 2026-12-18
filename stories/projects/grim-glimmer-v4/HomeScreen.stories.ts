@@ -3,7 +3,9 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 import { compareModes } from '../../lib/stage.js';
 import { createHome, type HomeOptions } from './home.js';
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/Home/HomeScreen',
+  title: 'Projects/Arcanthology/V4/Home/HomeScreen',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-home-homescreen',
   parameters: { nlTheme: 'moonlit-oxblood', nlStage: 'bleed' },
   args: {
     reducedMotion: false,

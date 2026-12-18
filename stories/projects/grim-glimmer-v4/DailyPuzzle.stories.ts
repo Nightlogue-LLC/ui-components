@@ -6,7 +6,9 @@ import {
 } from '../../../src/projects/grim-glimmer/ritual-draw.js';
 import { compareModes } from '../../lib/stage.js';
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/DailyDraw/DailyPuzzle',
+  title: 'Projects/Arcanthology/V4/DailyDraw/DailyPuzzle',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-dailydraw-dailypuzzle',
   parameters: { nlTheme: 'moonlit-oxblood', nlStage: 'bleed' },
   args: {
     enabled: true,

@@ -3,7 +3,9 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { compareModes } from '../../lib/stage.js';
 import { createCarouselPreview, type HomeOptions } from './home.js';
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/Home/CardCarousel',
+  title: 'Projects/Arcanthology/V4/Home/CardCarousel',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-home-cardcarousel',
   parameters: { nlTheme: 'moonlit-oxblood', nlStage: 'bleed' },
   args: {
     reducedMotion: false,

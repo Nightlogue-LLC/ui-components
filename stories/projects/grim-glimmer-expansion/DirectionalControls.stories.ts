@@ -4,7 +4,9 @@ import { createGameplayDemo, type GameplayDemoOptions, type DemoSize } from './g
 import { compareModes } from '../../lib/stage.js';
 
 const meta = {
-  title: 'Projects/Grim & Glimmer/Feature Expansion/Directional Controls',
+  title: 'Projects/Arcanthology/Feature Expansion/Directional Controls',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-feature-expansion-directional-controls',
   parameters: {
     nlTheme: 'moonlit-oxblood',
     nlStage: 'bleed',

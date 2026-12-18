@@ -1,0 +1,1128 @@
+[
+  {
+    "build": "private",
+    "story": "projects-arcanthology-brand-identity--overview",
+    "width": 360,
+    "mode": "light",
+    "screenshot": "private-brand-360-light.png",
+    "faces": ["GG Boska 500", "GG Red Hat Display 400", "GG Red Hat Display 600"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [
+      {
+        "label": "Arcanthology — Puzzle Collection",
+        "width": 262,
+        "height": 70.7,
+        "aspectRendered": 3.704,
+        "aspectSource": 3.703,
+        "color": "rgb(23, 15, 18)"
+      },
+      {
+        "label": "Arcanthology",
+        "width": 262,
+        "height": 49.6,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(23, 15, 18)"
+      },
+      {
+        "label": "Arcanthology at 120px",
+        "width": 120,
+        "height": 22.7,
+        "aspectRendered": 5.286,
+        "aspectSource": 5.282,
+        "color": "rgb(23, 15, 18)"
+      },
+      {
+        "label": "Arcanthology at 200px",
+        "width": 200,
+        "height": 37.9,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(23, 15, 18)"
+      },
+      {
+        "label": "Arcanthology at 280px",
+        "width": 280,
+        "height": 53,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(23, 15, 18)"
+      }
+    ],
+    "statuses": ["loaded", "loaded", "loaded"],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/assets/RedHatDisplay-SemiBold-oUmgGF3C.woff2",
+        "status": 200
+      },
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      },
+      {
+        "url": "/private-fonts/Boska-Medium.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  },
+  {
+    "build": "private",
+    "story": "projects-arcanthology-brand-identity--overview",
+    "width": 360,
+    "mode": "dark",
+    "screenshot": "private-brand-360-dark.png",
+    "faces": ["GG Boska 500", "GG Red Hat Display 400", "GG Red Hat Display 600"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [
+      {
+        "label": "Arcanthology — Puzzle Collection",
+        "width": 262,
+        "height": 70.7,
+        "aspectRendered": 3.704,
+        "aspectSource": 3.703,
+        "color": "rgb(239, 232, 226)"
+      },
+      {
+        "label": "Arcanthology",
+        "width": 262,
+        "height": 49.6,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(239, 232, 226)"
+      },
+      {
+        "label": "Arcanthology at 120px",
+        "width": 120,
+        "height": 22.7,
+        "aspectRendered": 5.286,
+        "aspectSource": 5.282,
+        "color": "rgb(239, 232, 226)"
+      },
+      {
+        "label": "Arcanthology at 200px",
+        "width": 200,
+        "height": 37.9,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(239, 232, 226)"
+      },
+      {
+        "label": "Arcanthology at 280px",
+        "width": 280,
+        "height": 53,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(239, 232, 226)"
+      }
+    ],
+    "statuses": ["loaded", "loaded", "loaded"],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/assets/RedHatDisplay-SemiBold-oUmgGF3C.woff2",
+        "status": 200
+      },
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      },
+      {
+        "url": "/private-fonts/Boska-Medium.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  },
+  {
+    "build": "private",
+    "story": "projects-arcanthology-brand-identity--overview",
+    "width": 390,
+    "mode": "light",
+    "screenshot": "private-brand-390-light.png",
+    "faces": ["GG Boska 500", "GG Red Hat Display 400", "GG Red Hat Display 600"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [
+      {
+        "label": "Arcanthology — Puzzle Collection",
+        "width": 292,
+        "height": 78.8,
+        "aspectRendered": 3.704,
+        "aspectSource": 3.703,
+        "color": "rgb(23, 15, 18)"
+      },
+      {
+        "label": "Arcanthology",
+        "width": 292,
+        "height": 55.3,
+        "aspectRendered": 5.282,
+        "aspectSource": 5.282,
+        "color": "rgb(23, 15, 18)"
+      },
+      {
+        "label": "Arcanthology at 120px",
+        "width": 120,
+        "height": 22.7,
+        "aspectRendered": 5.286,
+        "aspectSource": 5.282,
+        "color": "rgb(23, 15, 18)"
+      },
+      {
+        "label": "Arcanthology at 200px",
+        "width": 200,
+        "height": 37.9,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(23, 15, 18)"
+      },
+      {
+        "label": "Arcanthology at 280px",
+        "width": 280,
+        "height": 53,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(23, 15, 18)"
+      }
+    ],
+    "statuses": ["loaded", "loaded", "loaded"],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/private-fonts/Boska-Medium.woff2",
+        "status": 200
+      },
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      },
+      {
+        "url": "/assets/RedHatDisplay-SemiBold-oUmgGF3C.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  },
+  {
+    "build": "private",
+    "story": "projects-arcanthology-brand-identity--overview",
+    "width": 390,
+    "mode": "dark",
+    "screenshot": "private-brand-390-dark.png",
+    "faces": ["GG Boska 500", "GG Red Hat Display 400", "GG Red Hat Display 600"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [
+      {
+        "label": "Arcanthology — Puzzle Collection",
+        "width": 292,
+        "height": 78.8,
+        "aspectRendered": 3.704,
+        "aspectSource": 3.703,
+        "color": "rgb(239, 232, 226)"
+      },
+      {
+        "label": "Arcanthology",
+        "width": 292,
+        "height": 55.3,
+        "aspectRendered": 5.282,
+        "aspectSource": 5.282,
+        "color": "rgb(239, 232, 226)"
+      },
+      {
+        "label": "Arcanthology at 120px",
+        "width": 120,
+        "height": 22.7,
+        "aspectRendered": 5.286,
+        "aspectSource": 5.282,
+        "color": "rgb(239, 232, 226)"
+      },
+      {
+        "label": "Arcanthology at 200px",
+        "width": 200,
+        "height": 37.9,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(239, 232, 226)"
+      },
+      {
+        "label": "Arcanthology at 280px",
+        "width": 280,
+        "height": 53,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(239, 232, 226)"
+      }
+    ],
+    "statuses": ["loaded", "loaded", "loaded"],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      },
+      {
+        "url": "/assets/RedHatDisplay-SemiBold-oUmgGF3C.woff2",
+        "status": 200
+      },
+      {
+        "url": "/private-fonts/Boska-Medium.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  },
+  {
+    "build": "private",
+    "story": "projects-grim-glimmer-v4-home-homescreen--playground",
+    "width": 360,
+    "mode": "light",
+    "screenshot": "private-home-v4-360-light.png",
+    "faces": ["GG Boska 500", "GG Red Hat Display 400"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [
+      {
+        "label": "Arcanthology — Puzzle Collection",
+        "width": 288,
+        "height": 77.8,
+        "aspectRendered": 3.703,
+        "aspectSource": 3.703,
+        "color": "rgb(23, 15, 18)"
+      }
+    ],
+    "statuses": [],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/private-fonts/Boska-Medium.woff2",
+        "status": 200
+      },
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  },
+  {
+    "build": "private",
+    "story": "projects-grim-glimmer-v4-home-homescreen--playground",
+    "width": 360,
+    "mode": "dark",
+    "screenshot": "private-home-v4-360-dark.png",
+    "faces": ["GG Boska 500", "GG Red Hat Display 400"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [
+      {
+        "label": "Arcanthology — Puzzle Collection",
+        "width": 288,
+        "height": 77.8,
+        "aspectRendered": 3.703,
+        "aspectSource": 3.703,
+        "color": "rgb(239, 232, 226)"
+      }
+    ],
+    "statuses": [],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      },
+      {
+        "url": "/private-fonts/Boska-Medium.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  },
+  {
+    "build": "private",
+    "story": "projects-grim-glimmer-v4-home-homescreen--playground",
+    "width": 390,
+    "mode": "light",
+    "screenshot": "private-home-v4-390-light.png",
+    "faces": ["GG Boska 500", "GG Red Hat Display 400"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [
+      {
+        "label": "Arcanthology — Puzzle Collection",
+        "width": 288,
+        "height": 77.8,
+        "aspectRendered": 3.703,
+        "aspectSource": 3.703,
+        "color": "rgb(23, 15, 18)"
+      }
+    ],
+    "statuses": [],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      },
+      {
+        "url": "/private-fonts/Boska-Medium.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  },
+  {
+    "build": "private",
+    "story": "projects-grim-glimmer-v4-home-homescreen--playground",
+    "width": 390,
+    "mode": "dark",
+    "screenshot": "private-home-v4-390-dark.png",
+    "faces": ["GG Boska 500", "GG Red Hat Display 400"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [
+      {
+        "label": "Arcanthology — Puzzle Collection",
+        "width": 288,
+        "height": 77.8,
+        "aspectRendered": 3.703,
+        "aspectSource": 3.703,
+        "color": "rgb(239, 232, 226)"
+      }
+    ],
+    "statuses": [],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      },
+      {
+        "url": "/private-fonts/Boska-Medium.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  },
+  {
+    "build": "private",
+    "story": "projects-grim-glimmer-v3-app-settings--settings-screen",
+    "width": 360,
+    "mode": "light-and-dark (stacked comparison story)",
+    "screenshot": "private-collection-home-360-light-and-dark.png",
+    "faces": ["GG Boska 500", "GG Red Hat Display 400", "GG Red Hat Display 600"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [
+      {
+        "label": "Arcanthology — Puzzle Collection",
+        "width": 312,
+        "height": 84.2,
+        "aspectRendered": 3.704,
+        "aspectSource": 3.703,
+        "color": "rgb(23, 15, 18)"
+      },
+      {
+        "label": "Arcanthology — Puzzle Collection",
+        "width": 312,
+        "height": 84.2,
+        "aspectRendered": 3.704,
+        "aspectSource": 3.703,
+        "color": "rgb(239, 232, 226)"
+      }
+    ],
+    "statuses": [],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/assets/RedHatDisplay-SemiBold-oUmgGF3C.woff2",
+        "status": 200
+      },
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      },
+      {
+        "url": "/private-fonts/Boska-Medium.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  },
+  {
+    "build": "private",
+    "story": "projects-grim-glimmer-v3-app-settings--settings-screen",
+    "width": 390,
+    "mode": "light-and-dark (stacked comparison story)",
+    "screenshot": "private-collection-home-390-light-and-dark.png",
+    "faces": ["GG Boska 500", "GG Red Hat Display 400", "GG Red Hat Display 600"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [
+      {
+        "label": "Arcanthology — Puzzle Collection",
+        "width": 342,
+        "height": 92.3,
+        "aspectRendered": 3.704,
+        "aspectSource": 3.703,
+        "color": "rgb(23, 15, 18)"
+      },
+      {
+        "label": "Arcanthology — Puzzle Collection",
+        "width": 342,
+        "height": 92.3,
+        "aspectRendered": 3.704,
+        "aspectSource": 3.703,
+        "color": "rgb(239, 232, 226)"
+      }
+    ],
+    "statuses": [],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      },
+      {
+        "url": "/private-fonts/Boska-Medium.woff2",
+        "status": 200
+      },
+      {
+        "url": "/assets/RedHatDisplay-SemiBold-oUmgGF3C.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  },
+  {
+    "build": "private",
+    "story": "projects-grim-glimmer-v4-settings-settings--playground",
+    "width": 360,
+    "mode": "light",
+    "screenshot": "private-settings-v4-360-light.png",
+    "faces": ["GG Boska 500", "GG Red Hat Display 400", "GG Red Hat Display 600"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [],
+    "statuses": [],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      },
+      {
+        "url": "/assets/RedHatDisplay-SemiBold-oUmgGF3C.woff2",
+        "status": 200
+      },
+      {
+        "url": "/private-fonts/Boska-Medium.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  },
+  {
+    "build": "private",
+    "story": "projects-grim-glimmer-v4-settings-settings--playground",
+    "width": 360,
+    "mode": "dark",
+    "screenshot": "private-settings-v4-360-dark.png",
+    "faces": ["GG Boska 500", "GG Red Hat Display 400", "GG Red Hat Display 600"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [],
+    "statuses": [],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/assets/RedHatDisplay-SemiBold-oUmgGF3C.woff2",
+        "status": 200
+      },
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      },
+      {
+        "url": "/private-fonts/Boska-Medium.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  },
+  {
+    "build": "private",
+    "story": "projects-grim-glimmer-v4-settings-settings--playground",
+    "width": 390,
+    "mode": "light",
+    "screenshot": "private-settings-v4-390-light.png",
+    "faces": ["GG Boska 500", "GG Red Hat Display 400", "GG Red Hat Display 600"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [],
+    "statuses": [],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      },
+      {
+        "url": "/assets/RedHatDisplay-SemiBold-oUmgGF3C.woff2",
+        "status": 200
+      },
+      {
+        "url": "/private-fonts/Boska-Medium.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  },
+  {
+    "build": "private",
+    "story": "projects-grim-glimmer-v4-settings-settings--playground",
+    "width": 390,
+    "mode": "dark",
+    "screenshot": "private-settings-v4-390-dark.png",
+    "faces": ["GG Boska 500", "GG Red Hat Display 400", "GG Red Hat Display 600"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [],
+    "statuses": [],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      },
+      {
+        "url": "/assets/RedHatDisplay-SemiBold-oUmgGF3C.woff2",
+        "status": 200
+      },
+      {
+        "url": "/private-fonts/Boska-Medium.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  },
+  {
+    "build": "private",
+    "story": "projects-grim-glimmer-v3-gameplay--game-screen",
+    "width": 360,
+    "mode": "light-and-dark (stacked comparison story)",
+    "screenshot": "private-game-v3-360-light-and-dark.png",
+    "faces": ["GG Boska 500", "GG Red Hat Display 400", "GG Red Hat Display 600"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [],
+    "statuses": [],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/assets/RedHatDisplay-SemiBold-oUmgGF3C.woff2",
+        "status": 200
+      },
+      {
+        "url": "/private-fonts/Boska-Medium.woff2",
+        "status": 200
+      },
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  },
+  {
+    "build": "private",
+    "story": "projects-grim-glimmer-v3-gameplay--game-screen",
+    "width": 390,
+    "mode": "light-and-dark (stacked comparison story)",
+    "screenshot": "private-game-v3-390-light-and-dark.png",
+    "faces": ["GG Boska 500", "GG Red Hat Display 400", "GG Red Hat Display 600"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [],
+    "statuses": [],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/assets/RedHatDisplay-SemiBold-oUmgGF3C.woff2",
+        "status": 200
+      },
+      {
+        "url": "/private-fonts/Boska-Medium.woff2",
+        "status": 200
+      },
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  },
+  {
+    "build": "ci",
+    "story": "projects-arcanthology-brand-identity--overview",
+    "width": 360,
+    "mode": "light",
+    "screenshot": "ci-brand-360-light.png",
+    "faces": ["GG Red Hat Display 400", "GG Red Hat Display 600"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [
+      {
+        "label": "Arcanthology — Puzzle Collection",
+        "width": 262,
+        "height": 70.7,
+        "aspectRendered": 3.704,
+        "aspectSource": 3.703,
+        "color": "rgb(23, 15, 18)"
+      },
+      {
+        "label": "Arcanthology",
+        "width": 262,
+        "height": 49.6,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(23, 15, 18)"
+      },
+      {
+        "label": "Arcanthology at 120px",
+        "width": 120,
+        "height": 22.7,
+        "aspectRendered": 5.286,
+        "aspectSource": 5.282,
+        "color": "rgb(23, 15, 18)"
+      },
+      {
+        "label": "Arcanthology at 200px",
+        "width": 200,
+        "height": 37.9,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(23, 15, 18)"
+      },
+      {
+        "label": "Arcanthology at 280px",
+        "width": 280,
+        "height": 53,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(23, 15, 18)"
+      }
+    ],
+    "statuses": ["unavailable", "loaded", "loaded"],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      },
+      {
+        "url": "/assets/RedHatDisplay-SemiBold-oUmgGF3C.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  },
+  {
+    "build": "ci",
+    "story": "projects-arcanthology-brand-identity--overview",
+    "width": 360,
+    "mode": "dark",
+    "screenshot": "ci-brand-360-dark.png",
+    "faces": ["GG Red Hat Display 400", "GG Red Hat Display 600"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [
+      {
+        "label": "Arcanthology — Puzzle Collection",
+        "width": 262,
+        "height": 70.7,
+        "aspectRendered": 3.704,
+        "aspectSource": 3.703,
+        "color": "rgb(239, 232, 226)"
+      },
+      {
+        "label": "Arcanthology",
+        "width": 262,
+        "height": 49.6,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(239, 232, 226)"
+      },
+      {
+        "label": "Arcanthology at 120px",
+        "width": 120,
+        "height": 22.7,
+        "aspectRendered": 5.286,
+        "aspectSource": 5.282,
+        "color": "rgb(239, 232, 226)"
+      },
+      {
+        "label": "Arcanthology at 200px",
+        "width": 200,
+        "height": 37.9,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(239, 232, 226)"
+      },
+      {
+        "label": "Arcanthology at 280px",
+        "width": 280,
+        "height": 53,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(239, 232, 226)"
+      }
+    ],
+    "statuses": ["unavailable", "loaded", "loaded"],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      },
+      {
+        "url": "/assets/RedHatDisplay-SemiBold-oUmgGF3C.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  },
+  {
+    "build": "ci",
+    "story": "projects-arcanthology-brand-identity--overview",
+    "width": 390,
+    "mode": "light",
+    "screenshot": "ci-brand-390-light.png",
+    "faces": ["GG Red Hat Display 400", "GG Red Hat Display 600"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [
+      {
+        "label": "Arcanthology — Puzzle Collection",
+        "width": 292,
+        "height": 78.8,
+        "aspectRendered": 3.704,
+        "aspectSource": 3.703,
+        "color": "rgb(23, 15, 18)"
+      },
+      {
+        "label": "Arcanthology",
+        "width": 292,
+        "height": 55.3,
+        "aspectRendered": 5.282,
+        "aspectSource": 5.282,
+        "color": "rgb(23, 15, 18)"
+      },
+      {
+        "label": "Arcanthology at 120px",
+        "width": 120,
+        "height": 22.7,
+        "aspectRendered": 5.286,
+        "aspectSource": 5.282,
+        "color": "rgb(23, 15, 18)"
+      },
+      {
+        "label": "Arcanthology at 200px",
+        "width": 200,
+        "height": 37.9,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(23, 15, 18)"
+      },
+      {
+        "label": "Arcanthology at 280px",
+        "width": 280,
+        "height": 53,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(23, 15, 18)"
+      }
+    ],
+    "statuses": ["unavailable", "loaded", "loaded"],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      },
+      {
+        "url": "/assets/RedHatDisplay-SemiBold-oUmgGF3C.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  },
+  {
+    "build": "ci",
+    "story": "projects-arcanthology-brand-identity--overview",
+    "width": 390,
+    "mode": "dark",
+    "screenshot": "ci-brand-390-dark.png",
+    "faces": ["GG Red Hat Display 400", "GG Red Hat Display 600"],
+    "heading": {
+      "text": "No Preview",
+      "fontFamily": "\"Nunito Sans\", -apple-system, \".SFNSText-Regular\", \"San Francisco\", BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "fontWeight": "600"
+    },
+    "body": {
+      "text": "Set string",
+      "fontFamily": "Arial",
+      "fontWeight": "400"
+    },
+    "marks": [
+      {
+        "label": "Arcanthology — Puzzle Collection",
+        "width": 292,
+        "height": 78.8,
+        "aspectRendered": 3.704,
+        "aspectSource": 3.703,
+        "color": "rgb(239, 232, 226)"
+      },
+      {
+        "label": "Arcanthology",
+        "width": 292,
+        "height": 55.3,
+        "aspectRendered": 5.282,
+        "aspectSource": 5.282,
+        "color": "rgb(239, 232, 226)"
+      },
+      {
+        "label": "Arcanthology at 120px",
+        "width": 120,
+        "height": 22.7,
+        "aspectRendered": 5.286,
+        "aspectSource": 5.282,
+        "color": "rgb(239, 232, 226)"
+      },
+      {
+        "label": "Arcanthology at 200px",
+        "width": 200,
+        "height": 37.9,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(239, 232, 226)"
+      },
+      {
+        "label": "Arcanthology at 280px",
+        "width": 280,
+        "height": 53,
+        "aspectRendered": 5.283,
+        "aspectSource": 5.282,
+        "color": "rgb(239, 232, 226)"
+      }
+    ],
+    "statuses": ["unavailable", "loaded", "loaded"],
+    "overflowX": false,
+    "oldName": false,
+    "fontRequests": [
+      {
+        "url": "/assets/RedHatDisplay-SemiBold-oUmgGF3C.woff2",
+        "status": 200
+      },
+      {
+        "url": "/assets/RedHatDisplay-Regular-k0-2K5RE.woff2",
+        "status": 200
+      }
+    ],
+    "axe": [],
+    "errors": []
+  }
+]

@@ -4,33 +4,16 @@ import {
   createMainScreen,
   updateMainScreen,
   createPuzzleCollection,
+  createWordmark,
   type MainPage,
 } from '../../../src/projects/grim-glimmer/index.js';
 import { el } from '../../lib/dom.js';
 import { card } from './shared.js';
 
-/** Approved app-owned artwork, displayed without its transparent canvas margins. */
+/** Arcanthology lockup from the shared product layer (vector outlines, light and dark). */
 function collectionPage(): HTMLElement {
-  const wordmark = el('div', { className: 'sb-gg-wordmark' });
-  wordmark.setAttribute('role', 'img');
-  wordmark.setAttribute('aria-label', 'Grim & Glimmer — Puzzle Collection');
-  for (const mode of ['light', 'dark']) {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '237 949 1533 247');
-    svg.setAttribute('class', `sb-gg-wordmark__${mode}`);
-    svg.setAttribute('aria-hidden', 'true');
-    const image = document.createElementNS(svg.namespaceURI, 'image');
-    image.setAttribute('width', '2000');
-    image.setAttribute('height', '2000');
-    image.setAttribute(
-      'href',
-      mode === 'light'
-        ? new URL('./assets/wordmark-light.png', import.meta.url).href
-        : new URL('./assets/wordmark-dark.png', import.meta.url).href,
-    );
-    svg.append(image);
-    wordmark.append(svg);
-  }
+  const wordmark = createWordmark({ subline: true });
+  wordmark.classList.add('sb-gg-wordmark');
   return el(
     'section',
     {

@@ -1,4 +1,4 @@
-# Grim & Glimmer Feature Expansion
+# Arcanthology Feature Expansion
 
 Dedicated Storybook project group for the Player Experience, Progression & Puzzle Assistance expansion (gothic-cozy-puzzles#68). Keep new previews here while they are planned and reviewed, separate from the approved V4 baseline.
 

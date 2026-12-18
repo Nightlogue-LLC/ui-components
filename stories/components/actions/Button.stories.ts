@@ -70,7 +70,7 @@ updateButton(save, { label: 'Saving…', loading: true }); // pass the FULL prop
 \`\`\`
 
 Colors, radius and type come from the active theme's tokens. Optional surface and shadow hooks
-add tactile depth to Grim & Glimmer without changing the neutral theme. Hover, pressed and focus cells in the
+add tactile depth to Arcanthology without changing the neutral theme. Hover, pressed and focus cells in the
 grids are **simulated** for review; Tab to or hover over the playground button for the real states.
 `,
       },

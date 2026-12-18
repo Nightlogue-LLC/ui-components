@@ -1,0 +1,63 @@
+/* Arcanthology Brand Identity story layout only. Not part of the library. */
+.sb-arc-brand {
+  display: grid;
+  gap: var(--nl-space-4);
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--nl-space-4);
+  color: var(--nl-color-text);
+}
+.sb-arc-panel {
+  display: grid;
+  gap: var(--nl-space-2);
+  min-width: 0;
+  padding: var(--nl-space-3);
+  border: 1px solid var(--nl-color-border);
+  border-radius: var(--nl-radius-md);
+  background: var(--nl-color-surface);
+}
+.sb-arc-panel__title {
+  margin: 0;
+  font-family: var(--nl-font-family-label, var(--nl-font-family));
+  font-size: var(--nl-font-size-label, 0.875rem);
+  font-weight: var(--nl-font-weight-label, 600);
+  letter-spacing: var(--nl-letter-spacing-label, 0.1em);
+  text-transform: uppercase;
+}
+.sb-arc-lockup {
+  width: min(320px, 100%);
+  margin-inline: auto;
+}
+.sb-arc-scale-row {
+  display: grid;
+  gap: var(--nl-space-1);
+  min-width: 0;
+}
+.sb-arc-scale {
+  max-width: 100%;
+  outline: 1px dashed var(--nl-color-border);
+}
+.sb-arc-caption {
+  font-size: var(--nl-font-size-sm);
+}
+.sb-arc-body {
+  margin: 0;
+  font-family: var(--nl-font-family);
+  font-size: var(--nl-font-size-md);
+  font-weight: 400;
+}
+.sb-arc-body--strong {
+  font-weight: var(--nl-font-weight-medium, 600);
+}
+.sb-arc-fonts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--nl-space-1);
+  margin: 0;
+}
+.sb-arc-fonts dt {
+  font-weight: var(--nl-font-weight-medium, 600);
+}
+.sb-arc-fonts dd {
+  margin: 0 0 var(--nl-space-2);
+}

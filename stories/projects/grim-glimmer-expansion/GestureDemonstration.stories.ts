@@ -9,7 +9,9 @@ import { compareModes } from '../../lib/stage.js';
 import './gameplay-demo.css';
 
 const meta = {
-  title: 'Projects/Grim & Glimmer/Feature Expansion/Gesture Demonstration',
+  title: 'Projects/Arcanthology/Feature Expansion/Gesture Demonstration',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-feature-expansion-gesture-demonstration',
   parameters: {
     nlTheme: 'moonlit-oxblood',
     nlStage: 'bleed',

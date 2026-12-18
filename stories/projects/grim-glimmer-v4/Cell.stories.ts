@@ -9,7 +9,9 @@ interface Args {
   annotation: 'none' | 'hint' | 'conflict';
 }
 const meta = {
-  title: 'Projects/Grim & Glimmer/V4/Board/Cell',
+  title: 'Projects/Arcanthology/V4/Board/Cell',
+  // Story ID pinned to the former title so existing links keep working.
+  id: 'projects-grim-glimmer-v4-board-cell',
   parameters: {
     nlTheme: 'moonlit-oxblood',
     docs: {
