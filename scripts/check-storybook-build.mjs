@@ -138,10 +138,22 @@ if (missingThemes.length > 0) fail(`no CSS bundled for theme(s): ${missingThemes
 const fonts = files.filter((f) => f.endsWith('.woff2'));
 // The Arcanthology theme's bundled faces must be in the build as local files (Vite hashes the names).
 const REQUIRED_FONTS = ['RedHatDisplay-Regular', 'RedHatDisplay-SemiBold'];
-// Boska (ITF FFL 2.0) may only come from a developer's licensed, git-ignored .private-fonts/ copy
-// in a LOCAL build. It must never be in a CI build (public repository, artifacts and logs).
-if (process.env.CI && files.some((f) => /boska/i.test(f)))
-  fail('Boska font file found in a CI build; it must stay in the private layer');
+// Boska (ITF FFL 2.0) is a Storybook-only static asset: committed at .storybook/static/fonts/ and
+// served as /fonts/Boska-Medium.woff2. Anywhere else (e.g. Vite-hashed under assets/) means it was
+// pulled in through library CSS, which would also put it in the npm package.
+const boskaStatic = join(out, 'fonts', 'Boska-Medium.woff2');
+const strayBoska = files.filter((f) => /boska/i.test(f) && f !== boskaStatic);
+if (strayBoska.length > 0)
+  fail(`Boska outside the Storybook-only fonts/ path: ${strayBoska.join(', ')}`);
+if (existsSync(join(root, '.storybook', 'static', 'fonts', 'Boska-Medium.woff2'))) {
+  if (!existsSync(boskaStatic)) fail('Boska is committed but missing from the build output');
+  if (
+    !/url\(\/fonts\/Boska-Medium\.woff2\)/.test(
+      readFileSync(join(out, 'iframe.html'), 'utf8').replaceAll(/["']/g, ''),
+    )
+  )
+    fail('Boska is committed but the preview head does not declare it');
+}
 // Renamed project sections keep their former story IDs so earlier review links still work.
 for (const id of [
   'projects-grim-glimmer-v4-home-homescreen--playground',

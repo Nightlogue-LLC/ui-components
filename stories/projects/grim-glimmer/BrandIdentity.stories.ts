@@ -16,9 +16,9 @@ functional text in Red Hat Display 400**, on the existing Moonlit Oxblood light 
 
 - The wordmark and lockup are \`createWordmark()\` from \`projects/grim-glimmer\`: outlined vector art in
   \`currentColor\`, so they look identical with or without the Boska file and never distort.
-- **Boska is not bundled in this public repository** (ITF FFL 2.0). Headings use it only where the private
-  layer supplies the \`GG Boska\` face: the app, or a local Storybook build with \`.private-fonts/\`.
-  Otherwise they fall back to the generic serif. The *Font loading* panel reports what this build actually loaded.
+- **Boska is never in the npm package** (ITF FFL 2.0). Storybook serves the original file committed at
+  \`.storybook/static/fonts/Boska-Medium.woff2\` (the hosted build is protected by Cloudflare Access), and
+  the app declares its own \`GG Boska\` face. Without that file, headings fall back to the generic serif. The *Font loading* panel reports what this build actually loaded.
 - The 600 weight of Red Hat Display carries the theme's existing emphasis role (buttons, small labels).
 
 Specimen text below is placeholder copy for type inspection, not approved product copy.`,

@@ -177,18 +177,21 @@ describe('Arcanthology typography roles (moonlit-oxblood theme)', () => {
   });
 });
 
-describe('Boska stays out of this public repository (ITF FFL 2.0)', () => {
+describe('Boska is a Storybook-only asset, never packaged (ITF FFL 2.0)', () => {
   const repo = fileURLToPath(new URL('../', import.meta.url));
-  const skip = new Set(['node_modules', '.git', 'dist', 'storybook-static', '.private-fonts']);
+  const storybookFonts = join(repo, '.storybook', 'static', 'fonts');
+  const skip = new Set(['node_modules', '.git', 'dist', 'storybook-static']);
   const walk = (dir: string): string[] =>
     readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
       skip.has(e.name) ? [] : e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)],
     );
   const all = walk(repo);
 
-  it('has no Boska font file anywhere outside the git-ignored .private-fonts/', () => {
+  it('has no Boska font file anywhere but .storybook/static/fonts/', () => {
     const fontFiles = all.filter((f) => /\.(woff2?|ttf|otf|eot)$/i.test(f));
-    expect(fontFiles.filter((f) => /boska/i.test(f))).toEqual([]);
+    expect(
+      fontFiles.filter((f) => /boska/i.test(f) && f !== join(storybookFonts, 'Boska-Medium.woff2')),
+    ).toEqual([]);
   });
 
   it('declares no @font-face for GG Boska in library CSS', () => {
@@ -200,8 +203,17 @@ describe('Boska stays out of this public repository (ITF FFL 2.0)', () => {
       ).not.toContain('GG Boska');
   });
 
-  it('keeps .private-fonts/ git-ignored', () => {
-    expect(readFileSync(join(repo, '.gitignore'), 'utf8')).toMatch(/^\.private-fonts\/$/m);
+  it('declares the face only in the Storybook config, from a root-relative /fonts/ URL', () => {
+    const main = readFileSync(join(repo, '.storybook', 'main.ts'), 'utf8');
+    expect(main).toContain("staticDirs: ['./static']");
+    expect(main).toContain("url('/fonts/Boska-Medium.woff2')");
+    expect(main).not.toMatch(/https?:\/\/[^'"`\s]*boska/i);
+  });
+
+  it('keeps the Storybook fonts folder out of the published package', () => {
+    const pkg = JSON.parse(readFileSync(join(repo, 'package.json'), 'utf8')) as { files: string[] };
+    expect(pkg.files).toEqual(['dist']);
+    expect(storybookFonts.startsWith(src)).toBe(false);
   });
 });
 

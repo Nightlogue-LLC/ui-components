@@ -158,6 +158,8 @@ The custom gallery was removed only after every story and behavior below was rep
 
 Arcanthology is the product formerly named Grim & Glimmer. Sidebar titles changed in UICOMP-22; every renamed story keeps its original ID, so `projects-grim-glimmer-…` links still open. **Projects / Arcanthology / Brand Identity** shows the wordmark, lockup, typography and which fonts the build loaded.
 
+**Boska (headings) in Storybook.** The original `Boska-Medium.woff2` is committed at `.storybook/static/fonts/`. `staticDirs: ['./static']` serves it at `/fonts/Boska-Medium.woff2`, and `.storybook/main.ts` declares the `GG Boska` face in the preview head with that root-relative URL. The folder is outside `src/`, so `scripts/build.mjs` never copies it into `dist/` and the npm package never contains it. In the hosted build, Cloudflare Access is what keeps the file private ([hosting steps](storybook-cloudflare.md)). Keep the file only while the repository is private (ITF FFL 2.0). If the file is not committed, no face is declared and headings use the serif fallback.
+
 Use **Projects / Arcanthology / V3**. Moonlit Oxblood is authoritative.
 Files ending `.stories.ts.archive` retain historical examples outside active discovery.
 Public APIs keep `projects/grim-glimmer` imports. See [the consolidation audit](v3-consolidation-audit.md).

@@ -47,7 +47,7 @@ Approved system, supplied by the **theme** (see [grim-glimmer-theme.md](grim-gli
 | label   | Red Hat Display 600       | Status labels (Play / Continue / Coming Soon) and the eyebrow label                             |
 | ui      | Red Hat Display 400 / 600 | Body, buttons, difficulty control, tutorial and confirmation text, step counter, clues, numbers |
 
-**The app must declare the Boska face** (it is not bundled in this public library; see [the theme doc](grim-glimmer-theme.md#files-licensing-and-loading)):
+**The app must declare the Boska face** (it is never in this library's npm package; see [the theme doc](grim-glimmer-theme.md#files-licensing-and-loading)):
 
 ```css
 @font-face {

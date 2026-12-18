@@ -1,5 +1,5 @@
-// UICOMP-22 evidence capture. Run against two served Storybook builds: the local private build
-// (with .private-fonts/) on :6107 and the CI build on :6108. Usage: node capture-evidence.cjs <outDir>
+// UICOMP-22 evidence capture. Run against two served Storybook builds: a build with Boska on :6107
+// (captured with the since-removed .private-fonts/ folder) and one without it on :6108. Usage: node capture-evidence.cjs <outDir>
 /* global process, console, document, window, getComputedStyle */
 const { chromium } = require('playwright');
 const fs = require('fs');

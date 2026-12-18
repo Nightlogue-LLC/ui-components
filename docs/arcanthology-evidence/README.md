@@ -4,6 +4,8 @@ Captured 2026-12-18 in a cloud container with Chromium/Playwright (deviceScaleFa
 
 ## Two builds were checked
 
+> **Mechanism since changed.** These captures used a git-ignored `.private-fonts/` folder, which has been removed. Storybook now serves Boska from the committed `.storybook/static/fonts/Boska-Medium.woff2` at `/fonts/Boska-Medium.woff2` (see `.storybook/main.ts`). The results below are kept as captured.
+
 | Build       | How it was made                                                                        | Boska                                                                                      |
 | ----------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | **private** | `npx storybook build` locally, with a licensed copy at `.private-fonts/` (git-ignored) | Loaded: `GET /private-fonts/Boska-Medium.woff2 → 200`, FontFace `GG Boska 500` = `loaded`  |
@@ -45,5 +47,16 @@ The collection and gameplay stories always show light and dark stacked, so they 
 ## Limits
 
 - Simulated viewports in headless Chromium on Linux, not a phone.
-- The SSO-protected Vercel branch preview is built from Git, so it shows the **ci** state: correct wordmark (vector outlines), Red Hat Display text, and **serif-fallback headings**. Real Boska headings are visible only in a private build: locally with `.private-fonts/`, or in the app once GG-52 ships the face. A hosted private build with Boska needs a separate, founder-approved delivery route.
+- The SSO-protected Vercel branch preview is built from Git, so it shows the **ci** state: correct wordmark (vector outlines), Red Hat Display text, and **serif-fallback headings**. At capture time, real Boska headings were visible only in the local private build. Boska is now served from `.storybook/static/fonts/` once the file is committed, with the hosted build behind Cloudflare Access.
 - Rendering of headings in real Boska on Android WebView is GG-52 acceptance work.
+
+## Committed Storybook font path (2026-12-18)
+
+Built with `npm run build-storybook && node scripts/prepare-storybook-cloudflare.mjs` and served from `storybook-static/` at the site root (Python static server, 390×844, headless Chromium, simulated).
+
+| Screenshot                                | `.storybook/static/fonts/Boska-Medium.woff2` | Result                                                                                                       |
+| ----------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `storybook-static-boska-brand-390.png`    | present (temporary, not committed)           | `GET /fonts/Boska-Medium.woff2 → 200`, FontFace `GG Boska 500` = `loaded`, specimen headings render in Boska |
+| `storybook-static-fallback-brand-390.png` | absent                                       | No Boska request or face; headings use the serif fallback. No page errors in either build                    |
+
+This is a local static server, not the Cloudflare Worker. Access and the hosted checks are still the owner's steps in `docs/storybook-cloudflare.md`.

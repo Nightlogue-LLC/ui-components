@@ -3,15 +3,19 @@ import { fileURLToPath } from 'node:url';
 import type { StorybookConfig } from '@storybook/html-vite';
 
 /**
- * Boska (Arcanthology wordmark/headings) is licensed under the ITF FFL 2.0, which forbids
- * distributing it through this public repository. A developer with a licensed copy may place it at
- * `.private-fonts/Boska-Medium.woff2` (git-ignored) to see real headings in a LOCAL build. CI never
- * loads it. Without it, headings use the generic serif fallback. See
- * src/themes/moonlit-oxblood/fonts/README.md.
+ * Boska 500 (Arcanthology wordmark/headings, ITF FFL 2.0) is a STORYBOOK-ONLY asset. Its committed
+ * home is `.storybook/static/fonts/Boska-Medium.woff2`, outside `src/`, so `scripts/build.mjs` never
+ * copies it into `dist/` and the npm package never contains it. The hosted catalog is protected by
+ * Cloudflare Access, which is what keeps the file private (docs/storybook-cloudflare.md).
+ *
+ * `staticDirs` serves `.storybook/static/` at the site root, so the file is at `/fonts/…`. The face
+ * is declared here, in the preview head, with a root-relative URL (no Vite processing, no network
+ * URL). It is declared only when the file is in the checkout: without it, headings use the theme's
+ * serif fallback and the build still succeeds.
  */
-const privateFonts = fileURLToPath(new URL('../.private-fonts/', import.meta.url));
-const privateBoska = !process.env.CI && existsSync(`${privateFonts}Boska-Medium.woff2`);
-const boskaFace = `<style data-private-font="boska">@font-face{font-family:'GG Boska';font-style:normal;font-weight:500;font-display:swap;src:url('./private-fonts/Boska-Medium.woff2') format('woff2');}</style>`;
+const boskaFile = fileURLToPath(new URL('./static/fonts/Boska-Medium.woff2', import.meta.url));
+const hasBoska = existsSync(boskaFile);
+const boskaFace = `<style data-storybook-font="boska">@font-face{font-family:'GG Boska';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/Boska-Medium.woff2') format('woff2');}</style>`;
 
 /**
  * Storybook (HTML + Vite) is the development and documentation catalog for the components.
@@ -30,8 +34,9 @@ const config: StorybookConfig = {
     // Storybook gets its own Vite config so it never inherits another tool's settings.
     options: { builder: { viteConfigPath: '.storybook/vite.config.ts' } },
   },
-  staticDirs: privateBoska ? [{ from: '../.private-fonts', to: '/private-fonts' }] : [],
-  previewHead: (head) => (privateBoska ? `${head}${boskaFace}` : head),
+  // Storybook-only static files (served at the site root; never part of the package).
+  staticDirs: ['./static'],
+  previewHead: (head) => (hasBoska ? `${head}${boskaFace}` : head),
   core: {
     // No anonymous usage telemetry, no "what's new" fetches from this internal tool.
     disableTelemetry: true,

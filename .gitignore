@@ -5,6 +5,3 @@ storybook-static/
 coverage/
 *.tsbuildinfo
 .DS_Store
-
-# Licensed private fonts (Boska, ITF FFL 2.0). Never commit: see src/themes/moonlit-oxblood/fonts/README.md
-.private-fonts/
